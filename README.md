@@ -1,80 +1,65 @@
-# ShaloTrack — website
+# ShaloTrack website
 
-Static site. No build step. Open `index.html`, or deploy the folder as-is
-to Cloudflare Pages.
+Static marketing site for **shalotrack.com**, deployed on Cloudflare (Workers static assets).
+No build step, no framework: what is in this folder is what is served.
+
+## Pages
+
+| URL | File |
+|---|---|
+| `/` | `index.html` — home (live headline, pinned phone story, reveals) |
+| `/features` | `features.html` |
+| `/solutions` | `solutions.html` (anchors `#personal`, `#fleet`, `#business`) |
+| `/pricing` | `pricing.html` |
+| `/security` | `security.html` |
+| `/partners` | `partners.html` (dealer / distributor application) |
+| `/about` | `about.html` |
+| `/contact` | `contact.html` (installation booking) |
+| `/privacy`, `/terms`, `/warranty-and-support` | draft legal frameworks (`noindex`) |
+| anything else | `404.html` |
+
+Clean URLs work because `wrangler.jsonc` uses `html_handling: auto-trailing-slash`.
 
 ## Structure
 
-    index.html          Everything — markup + a single inline <script>
-    CSS/index.css       The design system
-    CSS/legal.css       Privacy / terms / support pages
-    PHOTOGRAPHY.md      Read before launch
-    BRAND.md            Colour, type and logo rules
+    CSS/site.css     the only stylesheet (design tokens, components, motion, responsive)
+    JS/site.js       the only script (menu, phone story, live headline, laptop scaling, WhatsApp forms)
+    IMG/             logos and icons
+    _headers         security headers (CSP, HSTS, frame-ancestors) and caching
+    .assetsignore    files that must never be published (tests, *.md, config)
+    tests/           browser checks (not deployed)
 
-## Design notes
+The header and footer are repeated in every HTML file. **If you change one, change all
+eleven pages.** Bump `?v=` on the CSS/JS links whenever those files change (they are
+cached for a year).
 
-**Type.** Archivo Bold for display, Inter for body. Accent phrases are set
-in italic orange, mirroring how the logo sets SHALO navy and TRACK orange.
-See BRAND.md.
+## Design rules
 
-**Colour.** Navy `#021f4a` and orange `#fa6908`, both sampled directly from
-the logo file. Orange is rationed — italic accents, one CTA per section,
-list marks.
+- Palette = the Android app: navy `#021F4A`, deep navy `#011634`, orange `#FA6908`,
+  canvas `#F6F7F9`. Orange is for the primary action and the route line only.
+- Status colours are data: moving green, idling blue, parked navy, offline amber, alert red.
+- Type: Archivo (display, condensed), Inter (text), JetBrains Mono (labels).
+- Motion uses one easing curve, `cubic-bezier(.16,1,.3,1)`. Scroll-driven effects
+  (phone tilt-up, fan, laptop lid, flip, text light-up) run only where the browser
+  supports `animation-timeline` and are switched off for `prefers-reduced-motion`.
+  Everywhere else the page is complete, just static.
 
-**Structure over decoration.** Sections are separated by hairline rules
-and white space, not boxes and drop shadows. Numerals (01–07) run through
-the page as the connective device.
+## Forms
 
-**Rhythm.** Light sections and dark sections alternate. Dark carries the
-product and the contact form; light carries the offer.
+The contact and partner forms do not send anything to a server. On submit, `site.js`
+validates the fields, strips control and markup characters, and opens WhatsApp
+(`wa.me/94716553852`) with the message pre-filled.
 
-## Layout — read before touching `.shell`
+## Prices
 
-Bootstrap 5.3 (CDN) handles grid, flex and spacing. `CSS/index.css` handles
-identity.
+Plan prices are written into `index.html` and `pricing.html` (1 year LKR 2,999,
+2 years LKR 5,499, 3 years LKR 7,999). They are planned to come from the API's
+renewal packages later; keep the current numbers as the fallback when that happens.
 
-`.shell` is the container. It **must keep its horizontal padding**:
+## Checks before deploying
 
-    .shell { width:100%; max-width:1328px; padding-inline:24px; margin-inline:auto; }
-
-Bootstrap's `.row` applies negative side margins equal to half the gutter
-(`g-5` = −24px per side). That padding is what absorbs them. Remove it and
-every row punches past the viewport — the whole site scrolls sideways on
-phones, which is exactly what happened once already.
-
-For the same reason, **don't use bare `g-5` on a row.** Use `g-4 g-lg-5`:
-24px gutters on phones (12px overhang, inside the 18px mobile padding),
-48px from `lg` up. If you ever need a bigger mobile gutter, raise the mobile
-`.shell` padding to match half of it.
-
-The nav collapses to a burger at **991px**, not 768 — seven links plus the
-CTA don't fit on a tablet.
-
-## Accessibility
-
-Reduced-motion is respected throughout. Focus rings are visible.
-Contrast was checked on both the light and dark sections. If you change
-`--stone` on the light background, re-check it.
-
-## If the layout looks broken after an update
-
-The stylesheet is linked as `CSS/index.css?v=2`. If you edit the CSS, bump
-that number. Live Server and browsers cache aggressively, and because the
-filename never changes you can end up running new markup against an old
-stylesheet — which is exactly how the logo once rendered at full size and
-crushed the nav. `Ctrl+F5` clears it; bumping `?v=` prevents it.
-
-## Before deploying
-
+    pip install playwright && playwright install chromium
+    python tests/serve.py &          # local server with clean URLs on :5500
     python tests/site_test.py
 
-37 checks — asset integrity, horizontal overflow at 13 widths, the nav logo
-in both scroll states, touch targets, the mobile menu, form validation,
-accessibility and SEO. Exits non-zero on failure. See `tests/README.md`.
-
-## Known follow-ups
-
-- Self-host the photos (see PHOTOGRAPHY.md)
-- Swap the inline SVG pin for your official logo export (see BRAND.md)
-- Self-host the two fonts if you'd rather not depend on Google Fonts
-- The contact form opens WhatsApp; it does not post to a server
+Exits `1` on any failure.
