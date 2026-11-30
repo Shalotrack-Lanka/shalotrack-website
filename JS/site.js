@@ -3,6 +3,19 @@
 (function () {
   "use strict";
 
+  /* ── Clean URLs on the live site ───────────────────────────────
+     Files link to each other as "about.html" so they also work opened from a
+     folder. On http(s) we show "/about" instead, which Cloudflare serves
+     directly (no redirect hop). */
+  if (/^https?:$/.test(location.protocol)) {
+    Array.prototype.forEach.call(document.querySelectorAll('a[href$=".html"], a[href*=".html#"]'), function (a) {
+      var href = a.getAttribute("href");
+      if (/^[a-z0-9-]+\.html(#.*)?$/i.test(href)) {
+        a.setAttribute("href", "/" + href.replace(/^index\.html/, "").replace(/\.html/, ""));
+      }
+    });
+  }
+
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ── Mobile menu ─────────────────────────────────────────────── */
@@ -34,7 +47,11 @@
       entries.forEach(function (en) {
         if (en.isIntersecting) setStep(steps.indexOf(en.target));
       });
-    }, { rootMargin: "-45% 0px -45% 0px" });
+    }, {
+      /* Desktop: the chapter crossing the middle of the screen. Phones: the phone is
+         pinned at the top, so watch the readable band below it instead. */
+      rootMargin: window.matchMedia("(max-width: 900px)").matches ? "-62% 0px -24% 0px" : "-45% 0px -45% 0px"
+    });
     steps.forEach(function (s) { io.observe(s); });
   }
 

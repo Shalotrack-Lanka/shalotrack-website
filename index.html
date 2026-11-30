@@ -14,13 +14,12 @@
   <meta property="og:description" content="Real-time GPS tracking for Sri Lankan owners and fleets: live position, alerts, 90 days of trip history and sharing, on Android and the web. Plans from LKR 2,999 a year.">
   <meta property="og:image" content="https://shalotrack.com/IMG/logo.jpeg">
   <meta name="twitter:card" content="summary">
-  <link rel="icon" type="image/png" sizes="32x32" href="/IMG/favicon-32.png">
-  <link rel="apple-touch-icon" href="/IMG/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
-  <link rel="stylesheet" href="/CSS/site.css?v=3">
-  <script src="/JS/site.js?v=3" defer></script>
+  <link rel="icon" type="image/png" sizes="32x32" href="IMG/favicon-32.png">
+  <link rel="apple-touch-icon" href="IMG/apple-touch-icon.png">
+  <link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="CSS/site.css?v=6">
+  <script src="JS/site.js?v=6" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -28,15 +27,15 @@
     <div class="announce"><div class="wrap"><span class="live-dot" aria-hidden="true"></span><span>Our demo vehicle is on the road right now.</span><a href="https://fleet.shalotrack.com/register" target="_blank" rel="noopener noreferrer">Follow it free →</a></div></div>
     <div class="bar">
       <div class="wrap">
-        <a class="brand" href="/" aria-label="ShaloTrack home"><img src="/IMG/logo-lockup.png" alt="ShaloTrack" width="137" height="22"></a>
-        <nav class="nav" aria-label="Primary"><a href="/features">Features</a><a href="/solutions">Solutions</a><a href="/pricing">Pricing</a><a href="/security">Security</a><a href="/partners">Partners</a><a href="/about">About</a></nav>
+        <a class="brand" href="index.html" aria-label="ShaloTrack home"><img src="IMG/logo-lockup.png" alt="ShaloTrack" width="137" height="22"></a>
+        <nav class="nav" aria-label="Primary"><a href="features.html">Features</a><a href="solutions.html">Solutions</a><a href="pricing.html">Pricing</a><a href="security.html">Security</a><a href="partners.html">Partners</a><a href="about.html">About</a></nav>
         <a class="bar-tel" href="tel:+94716553852">+94 71 655 3852</a>
         <a class="bar-signin" href="https://fleet.shalotrack.com/login" target="_blank" rel="noopener noreferrer">Sign in</a>
-        <a class="btn btn-primary btn-sm" href="/pricing">Get started<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="btn btn-primary btn-sm" href="pricing.html">Get started<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <button class="burger" type="button" aria-controls="mmenu" aria-expanded="false" aria-label="Open menu"><span></span><span></span><span></span></button>
       </div>
     </div>
-    <nav class="mmenu" id="mmenu" aria-label="Mobile"><a href="/features">Features</a><a href="/solutions">Solutions</a><a href="/pricing">Pricing</a><a href="/security">Security</a><a href="/partners">Partners</a><a href="/about">About</a><a href="/contact">Contact</a><a href="https://fleet.shalotrack.com/login" target="_blank" rel="noopener noreferrer">Sign in</a><a class="btn btn-primary" href="https://fleet.shalotrack.com/register" target="_blank" rel="noopener noreferrer">Follow the demo vehicle<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a></nav>
+    <nav class="mmenu" id="mmenu" aria-label="Mobile"><a href="features.html">Features</a><a href="solutions.html">Solutions</a><a href="pricing.html">Pricing</a><a href="security.html">Security</a><a href="partners.html">Partners</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="https://fleet.shalotrack.com/login" target="_blank" rel="noopener noreferrer">Sign in</a><a class="btn btn-primary" href="https://fleet.shalotrack.com/register" target="_blank" rel="noopener noreferrer">Follow the demo vehicle<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a></nav>
   </header>
   <main id="main">
 
@@ -45,7 +44,7 @@
       <h1 class="vh">ShaloTrack — live GPS vehicle tracking for Sri Lankan owners and fleets</h1>
       <p class="display telemetry" data-telemetry aria-hidden="true"><span class="swap">Kandy Road,</span><span class="swap" style="color:#16A34A">42 km/h,</span><span class="swap">12 s ago.</span></p>
       <p class="lede">That is a real car on ShaloTrack, right now. <span>Follow it free. Yours can be next to it tomorrow.</span></p>
-      <div class="row-wrap center"><a class="btn btn-primary" href="https://fleet.shalotrack.com/register" target="_blank" rel="noopener noreferrer">Follow it live<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn btn-text" href="/pricing">See plans ›</a></div>
+      <div class="row-wrap center"><a class="btn btn-primary" href="https://fleet.shalotrack.com/register" target="_blank" rel="noopener noreferrer">Follow it live<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn btn-text" href="pricing.html">See plans ›</a></div>
     </section>
 
     <section class="wrap story" aria-label="What you can do with ShaloTrack">
@@ -137,7 +136,7 @@
         <div class="lid" role="img" aria-label="Laptop showing the ShaloTrack Fleet dashboard with five vehicles on a live map">
           <div class="lscreen">
             <div class="dash">
-              <div class="dash-top"><img src="/IMG/logo-lockup-light.png" alt="" width="100" height="16"><span class="dim">|</span><b>Live map</b><span class="dim">Trips</span><span class="dim">Reports</span><span class="dim">Alerts</span><span class="r">● 9 of 12 moving</span></div>
+              <div class="dash-top"><img src="IMG/logo-lockup-light.png" alt="" width="100" height="16"><span class="dim">|</span><b>Live map</b><span class="dim">Trips</span><span class="dim">Reports</span><span class="dim">Alerts</span><span class="r">● 9 of 12 moving</span></div>
               <div class="dash-body">
                 <div class="dash-list">
                   <div><p><b>WP CAB-1234</b><span style="color:var(--moving-ink);font-weight:600">● 42 km/h</span></p>Kandy Road, Kadawatha</div>
@@ -166,10 +165,10 @@
     <section class="wrap sec" aria-label="Pricing">
       <div class="rows-head"><h2 class="h2 up">One price list.<br>No surprises.</h2><p class="body">Device and fitting <b>quoted per vehicle</b>, once. Then pick how long. Every feature in every plan.</p></div>
       <div class="rows">
-        <a href="/pricing"><span class="n">1 year</span><span class="note">Renew from the app</span><span class="p">LKR 2,999</span><span class="arr" aria-hidden="true">→</span></a>
-        <a href="/pricing"><span class="n">2 years</span><span class="note">≈ LKR 2,750 a year</span><span class="p">LKR 5,499</span><span class="arr" aria-hidden="true">→</span></a>
-        <a href="/pricing"><span class="n">3 years</span><span class="note">≈ LKR 2,666 a year</span><span class="p">LKR 7,999</span><span class="arr" aria-hidden="true">→</span></a>
-        <a href="/contact"><span class="n">10+ vehicles</span><span class="note">Fleet pricing</span><span class="p">Talk to us</span><span class="arr" aria-hidden="true">→</span></a>
+        <a href="pricing.html"><span class="n">1 year</span><span class="note">Renew from the app</span><span class="p">LKR 2,999</span><span class="arr" aria-hidden="true">→</span></a>
+        <a href="pricing.html"><span class="n">2 years</span><span class="note">≈ LKR 2,750 a year</span><span class="p">LKR 5,499</span><span class="arr" aria-hidden="true">→</span></a>
+        <a href="pricing.html"><span class="n">3 years</span><span class="note">≈ LKR 2,666 a year</span><span class="p">LKR 7,999</span><span class="arr" aria-hidden="true">→</span></a>
+        <a href="contact.html"><span class="n">10+ vehicles</span><span class="note">Fleet pricing</span><span class="p">Talk to us</span><span class="arr" aria-hidden="true">→</span></a>
       </div>
     </section>
 
@@ -183,7 +182,7 @@
               <div class="prow"><span class="plate">WP CAB-1234</span><span class="pill mv">● Moving</span></div>
               <div class="prow" style="justify-content:flex-start;align-items:flex-end;gap:12px"><span class="speed">42<small> km/h</small></span><span class="where">Kandy Road, Kadawatha<br><span>Updated 12 s ago</span></span></div>
               <div class="pbtns"><span class="pbtn o">Share live</span><span class="pbtn">Trips</span></div>
-            </div></div></div></div></div><div class="flip-back" aria-hidden="true"><div class="phone" role="img" aria-label="Back of a phone with the ShaloTrack mark"><div class="back"><div class="cam"><i></i><i></i><i></i></div><img src="/IMG/logo-lockup-light.png" alt="" width="170" height="27"></div></div></div></div></div>
+            </div></div></div></div></div><div class="flip-back" aria-hidden="true"><div class="phone" role="img" aria-label="Back of a phone with the ShaloTrack mark"><div class="back"><div class="cam"><i></i><i></i><i></i></div><img src="IMG/logo-lockup-light.png" alt="" width="170" height="27"></div></div></div></div></div>
       </div>
     </section>
   </main>
@@ -191,15 +190,15 @@
     <div class="wrap">
       <div class="f-grid">
         <div class="f-brand">
-          <a href="/" aria-label="ShaloTrack home"><img src="/IMG/logo-lockup-light.png" alt="ShaloTrack" width="149" height="24"></a>
+          <a href="index.html" aria-label="ShaloTrack home"><img src="IMG/logo-lockup-light.png" alt="ShaloTrack" width="149" height="24"></a>
           <p>GPS tracking software for owners and fleets. Built, fitted and supported in Sri Lanka.</p>
           <a class="f-wa" href="https://wa.me/94716553852" target="_blank" rel="noopener noreferrer"><span class="live-dot" aria-hidden="true"></span>WhatsApp +94 71 655 3852</a>
           <a href="mailto:aloka@shalotrack.com">aloka@shalotrack.com</a>
         </div>
-        <nav class="f-col" aria-label="Product"><h2 class="mono">Product</h2><a href="/features">Features</a><a href="/pricing">Pricing</a><a href="/security">Security</a><a href="https://fleet.shalotrack.com/login" target="_blank" rel="noopener noreferrer">Fleet sign in</a></nav>
-        <nav class="f-col" aria-label="Solutions"><h2 class="mono">Solutions</h2><a href="/solutions#personal">Personal</a><a href="/solutions#fleet">Fleet</a><a href="/solutions#business">Business</a></nav>
-        <nav class="f-col" aria-label="Company"><h2 class="mono">Company</h2><a href="/about">About &amp; team</a><a href="/partners">Become a partner</a><a href="/contact">Contact</a></nav>
-        <nav class="f-col" aria-label="Legal"><h2 class="mono">Legal</h2><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/warranty-and-support">Warranty &amp; support</a></nav>
+        <nav class="f-col" aria-label="Product"><h2 class="mono">Product</h2><a href="features.html">Features</a><a href="pricing.html">Pricing</a><a href="security.html">Security</a><a href="https://fleet.shalotrack.com/login" target="_blank" rel="noopener noreferrer">Fleet sign in</a></nav>
+        <nav class="f-col" aria-label="Solutions"><h2 class="mono">Solutions</h2><a href="solutions.html#personal">Personal</a><a href="solutions.html#fleet">Fleet</a><a href="solutions.html#business">Business</a></nav>
+        <nav class="f-col" aria-label="Company"><h2 class="mono">Company</h2><a href="about.html">About &amp; team</a><a href="partners.html">Become a partner</a><a href="contact.html">Contact</a></nav>
+        <nav class="f-col" aria-label="Legal"><h2 class="mono">Legal</h2><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="warranty-and-support.html">Warranty &amp; support</a></nav>
       </div>
       <div class="f-base"><span>© <span data-year>2026</span> ShaloTrack (Pvt) Ltd. All rights reserved.</span><span class="mono">Always connected · Colombo, Sri Lanka</span></div>
     </div>

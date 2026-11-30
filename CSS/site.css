@@ -10,6 +10,12 @@
    live in @supports (animation-timeline) and switch off for reduced motion.
    ════════════════════════════════════════════════════════════════════ */
 
+/* Self-hosted fonts (OFL, licences in /fonts). Latin subset only. */
+@font-face { font-family: "Archivo"; src: url("../fonts/archivo-latin-wdth-normal.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-style: normal; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("../fonts/inter-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("../fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("../fonts/jetbrains-mono-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+
 :root {
   --navy: #021F4A;
   --navy-950: #011634;
@@ -293,10 +299,10 @@ main { overflow-x: clip; } /* reveals tilt and rotate; never let them widen the 
 .statement { padding: 160px 40px; max-width: 1100px; margin: 0 auto; font-family: var(--f-display); font-stretch: 85%; font-weight: 800; font-size: clamp(34px, 4.4vw, 64px); line-height: 1.12; letter-spacing: -0.025em; color: var(--navy); }
 .statement .hot { color: var(--signal); }
 .numbers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 64px 40px; }
-.num { font-family: var(--f-display); font-stretch: 70%; font-weight: 900; font-size: 160px; line-height: .85; color: var(--navy); transform-origin: left bottom; }
+.numbers .num, .value .num, .num { font-family: var(--f-display); font-stretch: 70%; font-weight: 900; font-size: 160px; line-height: .85; color: var(--navy); transform-origin: left bottom; }
 .num small { font-size: 64px; }
 .num.hot { color: var(--signal); }
-.numbers p { margin-top: 16px; font-size: 18px; color: var(--t2); }
+.numbers p:not(.num) { margin-top: 16px; font-size: 18px; color: var(--t2); }
 
 /* ── Timetable rows (pricing) ─────────────────────────────────────── */
 .rows a { display: grid; grid-template-columns: 1fr auto auto auto; align-items: center; gap: 32px; padding: 30px 8px; border-top: 1px solid var(--line); color: var(--navy); text-decoration: none; transition: background-color .5s var(--ease), padding .5s var(--ease); }
@@ -407,14 +413,14 @@ main { overflow-x: clip; } /* reveals tilt and rotate; never let them widen the 
 .person .av { aspect-ratio: 1; border-radius: 14px; background: var(--navy-100); display: flex; align-items: center; justify-content: center; margin-bottom: 20px; font-family: var(--f-display); font-weight: 900; font-size: 48px; color: var(--navy); }
 .person h3 { margin-bottom: 6px; font-size: 18px; font-weight: 700; color: var(--navy); }
 .person p { font-size: 14px; line-height: 1.45; color: var(--t3); }
-.value .num { font-size: 96px; }
+.value .num { font-size: clamp(56px, 6.4vw, 96px); }
 
 /* ── CTA band ─────────────────────────────────────────────────────── */
-.cta-band .display { color: #fff; font-size: clamp(60px, 9vw, 148px); line-height: .86; margin-bottom: 24px; }
+.cta-band .display { color: #fff; font-size: clamp(44px, 11vw, 148px); line-height: .86; margin-bottom: 24px; }
 .cta-band .lede { color: var(--on-navy); margin-bottom: 40px; max-width: 560px; }
 .closing { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 48px; }
 .closing .txt { flex: 1 1 560px; min-width: 0; }
-.closing .display { font-size: clamp(64px, 10vw, 168px); margin-bottom: 48px; }
+.closing .display { font-size: clamp(44px, 8vw, 120px); margin-bottom: 48px; }
 
 /* ── Forms ────────────────────────────────────────────────────────── */
 .form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
@@ -540,11 +546,11 @@ main { overflow-x: clip; } /* reveals tilt and rotate; never let them widen the 
   .stage .col { gap: 24px; text-align: center !important; }
   .stage-phone { padding: 24px 0; }
   .stage-phone .halo { width: 420px; height: 420px; margin: -210px 0 0 -210px; }
-  .value .num { font-size: 72px; }
+  .value .num { font-size: clamp(56px, 16vw, 72px); }
 
   .marquee-track { font-size: 56px; }
   .statement { padding: 104px var(--gutter); }
-  .num { font-size: 120px; }
+  .numbers .num { font-size: 120px; }
 
   .rows a { grid-template-columns: 1fr auto; gap: 8px 16px; padding: 24px 4px; }
   .rows .n { font-size: 36px; }
@@ -571,11 +577,17 @@ main { overflow-x: clip; } /* reveals tilt and rotate; never let them widen the 
   .lcard { padding: 28px; }
   .cline b { font-size: 24px; }
   .status-list span { display: none; }
+  .once .price { font-size: 20px; }
+  /* team cards: compact rows instead of full-width square tiles */
+  .g5 { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .person { display: grid; grid-template-columns: 64px minmax(0, 1fr); grid-template-rows: auto auto; gap: 2px 16px; align-items: center; padding: 16px; }
+  .person .av { grid-row: 1 / span 2; width: 64px; height: 64px; aspect-ratio: auto; margin: 0; font-size: 22px; border-radius: 12px; }
+  .person h3 { margin: 0; align-self: end; }
+  .person p { align-self: start; }
 }
 
 @media (max-width: 560px) {
   .g4, .g5 { grid-template-columns: minmax(0, 1fr); }
-  .f-grid { grid-template-columns: minmax(0, 1fr); }
   .btn { width: 100%; }
   .row-wrap { flex-direction: column; }
   .closing .row-wrap { width: 100%; }

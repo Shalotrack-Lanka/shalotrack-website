@@ -16,7 +16,7 @@ BASE = (sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:5500").rstrip("/
 PAGES = ["/", "/features", "/solutions", "/pricing", "/security", "/partners", "/about", "/contact",
          "/privacy", "/terms", "/warranty-and-support"]
 WIDTHS = [320, 390, 768, 1024, 1280, 1440]
-OFFLINE_FONTS = "--offline-fonts" in sys.argv   # for sandboxes with no internet
+OFFLINE_FONTS = False  # fonts are self-hosted now; kept for compatibility
 
 fails, passes = [], 0
 
@@ -53,6 +53,11 @@ with sync_playwright() as p:
             check(resp and resp.status == 200, f"{path} @{w}: HTTP 200")
             over = page.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
             check(over <= 1, f"{path} @{w}: no horizontal overflow (got {over}px)")
+            clipped = page.evaluate("""() => [...document.querySelectorAll('.display, .h2, .h3, .num, .statement, .telemetry span')]
+                .filter(e => e.offsetParent && e.scrollWidth > e.clientWidth + 1).map(e => e.textContent.trim().slice(0, 24))""")
+            check(not clipped, f"{path} @{w}: no headline wider than its box {clipped[:3]}")
+            broken = page.evaluate("""() => [...document.images].filter(i => !i.complete || i.naturalWidth === 0).map(i => i.getAttribute('src'))""")
+            check(not broken, f"{path} @{w}: every image loads {broken[:3]}")
             if w == 1280:
                 check(page.locator("h1").count() == 1, f"{path}: exactly one h1")
                 check(len(page.title()) > 10, f"{path}: has a title")
@@ -71,11 +76,10 @@ with sync_playwright() as p:
     for path in PAGES:
         page.goto(BASE + path, wait_until="load")
         refs = page.evaluate("""() => [...document.querySelectorAll('a[href], link[href], script[src], img[src]')]
-            .map(e => e.getAttribute('href') || e.getAttribute('src'))""")
+            .map(e => new URL(e.getAttribute('href') || e.getAttribute('src'), location.href))
+            .filter(u => u.origin === location.origin).map(u => u.pathname + u.search)""")
         for r in refs:
-            if not r or not r.startswith("/") or r.startswith("//"):
-                continue
-            u = r.split("#")[0]
+            u = r
             if not u or u in seen:
                 continue
             seen.add(u)
@@ -91,6 +95,9 @@ with sync_playwright() as p:
     page.evaluate("document.querySelectorAll('.step')[2].scrollIntoView({block: 'center'})")
     page.wait_for_timeout(600)
     check(page.get_attribute(".story-phone", "data-step") == "2", "home: phone shows chapter 3 when it is in view")
+
+    sizes = page.evaluate("[...document.querySelectorAll('.numbers .num')].map(e => parseFloat(getComputedStyle(e).fontSize))")
+    check(len(sizes) == 3 and min(sizes) >= 100, f"home: giant numbers are giant {sizes}")
 
     # 4. Contact form: blocks bad input, then opens WhatsApp with the message
     page.goto(BASE + "/contact", wait_until="load")
@@ -109,6 +116,24 @@ with sync_playwright() as p:
     check(captured and "%3C" not in captured[0] and "Perera" in captured[0], "contact: markup stripped from the message")
     ctx.close()
 
+    # 5a. Phone: the story chapter being shown is readable below the pinned phone
+    ctx = browser.new_context(viewport={"width": 390, "height": 844})
+    route_fonts(ctx)
+    page = ctx.new_page()
+    page.goto(BASE + "/", wait_until="load")
+    for k in range(5):
+        y = page.evaluate(f"""() => {{ const h = document.querySelectorAll('.step')[{k}].querySelector('h2');
+            const stage = document.querySelector('.story-stage').getBoundingClientRect();
+            return h.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.66; }}""")
+        page.evaluate(f"window.scrollTo(0, {y})")
+        page.wait_for_timeout(400)
+        shown = page.get_attribute(".story-phone", "data-step")
+        vis = page.evaluate(f"""() => {{ const h = document.querySelectorAll('.step')[{k}].querySelector('h2').getBoundingClientRect();
+            const s = document.querySelector('.story-stage').getBoundingClientRect();
+            return h.top >= s.bottom - 2 && h.bottom <= window.innerHeight; }}""")
+        check(shown == str(k) and vis, f"phone: chapter {k + 1} text visible while its screen shows (shown={shown}, visible={vis})")
+    ctx.close()
+
     # 5. Mobile menu opens and closes
     ctx = browser.new_context(viewport={"width": 390, "height": 844})
     route_fonts(ctx)
@@ -120,6 +145,21 @@ with sync_playwright() as p:
     check(page.get_attribute(".burger", "aria-expanded") == "true", "mobile: aria-expanded true")
     page.keyboard.press("Escape")
     check(not page.is_visible("#mmenu"), "mobile: Escape closes the menu")
+    ctx.close()
+
+    # 6. Pages are styled and navigable when opened straight from the folder (file://)
+    import pathlib
+    root = pathlib.Path(__file__).resolve().parent.parent
+    ctx = browser.new_context(viewport={"width": 1280, "height": 860})
+    route_fonts(ctx)
+    page = ctx.new_page()
+    for f in ["index.html", "pricing.html", "privacy.html"]:
+        page.goto(root.joinpath(f).as_uri(), wait_until="load")
+        bg = page.evaluate("getComputedStyle(document.body).backgroundColor")
+        check(bg == "rgb(246, 247, 249)", f"file:// {f}: stylesheet applied (body {bg})")
+    page.goto(root.joinpath("index.html").as_uri(), wait_until="load")
+    page.click("nav.nav a[href='about.html']")
+    check(page.url.endswith("/about.html"), "file://: header link opens about.html")
     ctx.close()
     browser.close()
 
