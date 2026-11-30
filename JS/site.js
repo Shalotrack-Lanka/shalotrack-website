@@ -1,0 +1,138 @@
+/* ShaloTrack — site script. No dependencies. Everything here is progressive:
+   with JavaScript off, every page still shows all of its content. */
+(function () {
+  "use strict";
+
+  /* ── Clean URLs on the live site ───────────────────────────────
+     Files link to each other as "about.html" so they also work opened from a
+     folder. On http(s) we show "/about" instead, which Cloudflare serves
+     directly (no redirect hop). */
+  if (/^https?:$/.test(location.protocol)) {
+    Array.prototype.forEach.call(document.querySelectorAll('a[href$=".html"], a[href*=".html#"]'), function (a) {
+      var href = a.getAttribute("href");
+      if (/^[a-z0-9-]+\.html(#.*)?$/i.test(href)) {
+        a.setAttribute("href", "/" + href.replace(/^index\.html/, "").replace(/\.html/, ""));
+      }
+    });
+  }
+
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ── Mobile menu ─────────────────────────────────────────────── */
+  var burger = document.querySelector(".burger");
+  var menu = document.getElementById("mmenu");
+  function setMenu(open) {
+    if (!burger || !menu) return;
+    burger.setAttribute("aria-expanded", String(open));
+    burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    menu.classList.toggle("open", open);
+    document.body.classList.toggle("menu-open", open);
+  }
+  if (burger && menu) {
+    burger.addEventListener("click", function () { setMenu(burger.getAttribute("aria-expanded") !== "true"); });
+    menu.addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") setMenu(false); });
+    window.addEventListener("resize", function () { if (window.innerWidth > 1023) setMenu(false); });
+  }
+
+  /* ── Home: the phone story (screen follows the chapter in view) ── */
+  var storyPhone = document.querySelector(".story-phone");
+  var steps = Array.prototype.slice.call(document.querySelectorAll(".step"));
+  if (storyPhone && steps.length && "IntersectionObserver" in window) {
+    var setStep = function (i) {
+      storyPhone.setAttribute("data-step", String(i));
+      steps.forEach(function (s, k) { s.classList.toggle("is-on", k === i); });
+    };
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) setStep(steps.indexOf(en.target));
+      });
+    }, {
+      /* Desktop: the chapter crossing the middle of the screen. Phones: the phone is
+         pinned at the top, so watch the readable band below it instead. */
+      rootMargin: window.matchMedia("(max-width: 900px)").matches ? "-62% 0px -24% 0px" : "-45% 0px -45% 0px"
+    });
+    steps.forEach(function (s) { io.observe(s); });
+  }
+
+  /* ── Home: live telemetry headline ────────────────────────────── */
+  var tele = document.querySelector("[data-telemetry]");
+  if (tele && !reduceMotion) {
+    var snaps = [
+      ["Kandy Road,", "42 km/h,", "12 s ago.", "#16A34A", "13:42:08"],
+      ["Kiribathgoda,", "idling,", "3 min.", "#2563EB", "13:45:31"],
+      ["Kelaniya,", "38 km/h,", "just now.", "#16A34A", "13:49:02"],
+      ["Colombo 07,", "parked,", "since 14:02.", "#021F4A", "14:02:47"]
+    ];
+    var lines = tele.querySelectorAll("span");
+    var clock = document.querySelector("[data-telemetry-time]");
+    var i = 0;
+    var timer = setInterval(function () {
+      if (document.hidden) return;
+      i = (i + 1) % snaps.length;
+      var s = snaps[i];
+      for (var k = 0; k < 3; k++) {
+        lines[k].classList.remove("swap");
+        void lines[k].offsetWidth; /* restart the animation */
+        lines[k].textContent = s[k];
+        lines[k].classList.add("swap");
+      }
+      lines[1].style.color = s[3];
+      if (clock) clock.textContent = s[4];
+    }, 3800);
+    window.addEventListener("pagehide", function () { clearInterval(timer); });
+  }
+
+  /* ── Laptop screen: scale the 1000×625 dashboard to fit ───────── */
+  Array.prototype.forEach.call(document.querySelectorAll(".lscreen"), function (box) {
+    var dash = box.querySelector(".dash");
+    if (!dash) return;
+    var fit = function () { dash.style.setProperty("--s", String(box.clientWidth / 1000)); };
+    fit();
+    if ("ResizeObserver" in window) new ResizeObserver(fit).observe(box);
+    else window.addEventListener("resize", fit);
+  });
+
+  /* ── Forms → WhatsApp (no server, nothing stored by us) ───────── */
+  var WA_NUMBER = "94716553852";
+  function clean(v, max) {
+    return String(v || "")
+      .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F​-‏‪-‮⁦-⁩]/g, "")
+      .replace(/[<>]/g, "")
+      .replace(/\s+/g, " ")
+      .trim()
+      .slice(0, max || 200);
+  }
+  function validPhone(v) {
+    var d = v.replace(/[\s\-()]/g, "");
+    return /^(?:\+?94|0)\d{9}$/.test(d);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("form[data-wa]"), function (form) {
+    var msg = form.querySelector(".form-msg");
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var ok = true, first = null, out = [form.getAttribute("data-wa")];
+      Array.prototype.forEach.call(form.querySelectorAll("input, select, textarea"), function (el) {
+        var max = parseInt(el.getAttribute("maxlength"), 10) || 200;
+        var v = clean(el.value, max);
+        var bad = (el.required && !v) || (el.type === "tel" && v && !validPhone(v)) ||
+                  (el.type === "email" && v && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v));
+        el.setAttribute("aria-invalid", bad ? "true" : "false");
+        if (bad) { ok = false; if (!first) first = el; }
+        if (v) out.push(el.getAttribute("data-label") + ": " + v);
+      });
+      if (!ok) {
+        if (msg) { msg.className = "form-msg"; msg.textContent = "Please check the highlighted fields. Phone numbers look like 077 123 4567."; }
+        first.focus();
+        return;
+      }
+      if (msg) { msg.className = "form-msg ok"; msg.textContent = "Opening WhatsApp…"; }
+      window.location.href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(out.join("\n"));
+    });
+  });
+
+  /* ── Footer year ──────────────────────────────────────────────── */
+  Array.prototype.forEach.call(document.querySelectorAll("[data-year]"), function (el) {
+    el.textContent = String(new Date().getFullYear());
+  });
+})();

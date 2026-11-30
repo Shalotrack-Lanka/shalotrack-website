@@ -1,0 +1,9 @@
+# Never publish these to the website.
+.git
+.github
+.gitignore
+.assetsignore
+node_modules
+tests
+*.md
+wrangler.jsonc
