@@ -83,16 +83,6 @@
     window.addEventListener("pagehide", function () { clearInterval(timer); });
   }
 
-  /* ── Laptop screen: scale the 1000×625 dashboard to fit ───────── */
-  Array.prototype.forEach.call(document.querySelectorAll(".lscreen"), function (box) {
-    var dash = box.querySelector(".dash");
-    if (!dash) return;
-    var fit = function () { dash.style.setProperty("--s", String(box.clientWidth / 1000)); };
-    fit();
-    if ("ResizeObserver" in window) new ResizeObserver(fit).observe(box);
-    else window.addEventListener("resize", fit);
-  });
-
   /* ── Forms → WhatsApp (no server, nothing stored by us) ───────── */
   var WA_NUMBER = "94716553852";
   function clean(v, max) {
