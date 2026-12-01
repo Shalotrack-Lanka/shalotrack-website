@@ -40,13 +40,19 @@ cached for a year).
 - Status colours are data: moving green, idling blue, parked navy, offline amber, alert red.
 - Type: Archivo (display, condensed), Inter (text), JetBrains Mono (labels).
 - Motion uses one easing curve, `cubic-bezier(.16,1,.3,1)`. Scroll-driven effects
-  (phone tilt-up, fan, flip, text light-up, and the four pinned home reveals: 2 a.m. alert,
-  phone becomes laptop, island route, inside the tracker) run only where the browser
+  (phone tilt-up, fan, flip, text light-up, the four pinned home reveals, and the inner-page
+  reveals on Features, Solutions, Pricing, Security, Partners and About) run only where the browser
   supports `animation-timeline` and are switched off for `prefers-reduced-motion`.
   Everywhere else the page is complete, just static: each reveal shows its last frame.
-- The home reveals pin below the sticky header (`--hdr`, 113px desktop / 107px phones) and
+- The pinned reveals sit below the sticky header (`--hdr`, 113px desktop / 107px phones) and
   scale to the screen height. `tests/site_test.py` checks every reveal fits at six screen
   sizes; rerun it after changing the header height or a reveal.
+
+## Formatting
+
+HTML is formatted with VS Code's built-in HTML formatter using the settings in
+`.vscode/settings.json` (2-space indent, 120-character lines). Format before committing
+so diffs only show real changes.
 
 ## Forms
 

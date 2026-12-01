@@ -24,8 +24,8 @@
   <link rel="apple-touch-icon" href="IMG/apple-touch-icon.png">
   <link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="CSS/site.css?v=7">
-  <script src="JS/site.js?v=7" defer></script>
+  <link rel="stylesheet" href="CSS/site.css?v=8">
+  <script src="JS/site.js?v=8" defer></script>
 </head>
 
 <body>
@@ -81,146 +81,583 @@
           href="#history">Trip history</a><a href="#places">Places</a><a href="#sharing">Sharing</a><a
           href="#reports">Reports</a><a href="#sos">SOS</a><a href="#renewals">Renewals</a></nav>
     </section>
-
-    <section class="wrap" style="padding-bottom:120px" aria-label="The app at a glance">
-      <div class="stage">
-        <div class="col l">
-          <div class="up">
-            <p class="mono">Every 20 seconds</p>
-            <p>A fresh position, speed and ignition state.</p>
+    <section class="f1-wrap" aria-label="Eight features"><span class="f1-anchor" id="live"
+        style="top: calc((100% - 100svh) * 0.030 + var(--header-h, 113px))"></span><span class="f1-anchor" id="alerts"
+        style="top: calc((100% - 100svh) * 0.155 + var(--header-h, 113px))"></span><span class="f1-anchor" id="history"
+        style="top: calc((100% - 100svh) * 0.280 + var(--header-h, 113px))"></span><span class="f1-anchor" id="places"
+        style="top: calc((100% - 100svh) * 0.405 + var(--header-h, 113px))"></span><span class="f1-anchor" id="sharing"
+        style="top: calc((100% - 100svh) * 0.530 + var(--header-h, 113px))"></span><span class="f1-anchor" id="reports"
+        style="top: calc((100% - 100svh) * 0.655 + var(--header-h, 113px))"></span><span class="f1-anchor" id="sos"
+        style="top: calc((100% - 100svh) * 0.780 + var(--header-h, 113px))"></span><span class="f1-anchor" id="renewals"
+        style="top: calc((100% - 100svh) * 0.905 + var(--header-h, 113px))"></span>
+      <div class="f1-pin">
+        <div class="f1-list">
+          <p class="rv-mono" style="color: #FA6908; margin-bottom: 18px">FEATURES</p>
+          <h2 class="rv-disp" style="font-size: 64px; color: #021F4A; margin-bottom: 26px">Eight things,<br>done
+            properly.</h2>
+          <div class="f1-it i0"><span class="f1-n">01</span>
+            <div><b>Live tracking</b>
+              <p>Position, speed, ignition and signal for every vehicle, updated every twenty seconds while it moves.
+              </p>
+            </div>
           </div>
-          <div class="up">
-            <p class="mono">One tap</p>
-            <p>Share the live view with someone you trust.</p>
+          <div class="f1-it i1"><span class="f1-n">02</span>
+            <div><b>Alerts</b>
+              <p>Overspeed, ignition at odd hours, a cut power wire, a device that stops reporting, pushed to your
+                phone.</p>
+            </div>
+          </div>
+          <div class="f1-it i2"><span class="f1-n">03</span>
+            <div><b>Trip history & replay</b>
+              <p>Every trip and stop kept for 90 days. Replay any journey on the map, stop by stop.</p>
+            </div>
+          </div>
+          <div class="f1-it i3"><span class="f1-n">04</span>
+            <div><b>Places & geofences</b>
+              <p>Save home, office or depot and know when a vehicle arrives or leaves.</p>
+            </div>
+          </div>
+          <div class="f1-it i4"><span class="f1-n">05</span>
+            <div><b>Private sharing</b>
+              <p>Invite someone by phone number. They follow one vehicle, never your account. Revoke any time.</p>
+            </div>
+          </div>
+          <div class="f1-it i5"><span class="f1-n">06</span>
+            <div><b>Reports</b>
+              <p>Distance, stops, alerts and statistics per vehicle. Compare vehicles side by side and export.</p>
+            </div>
+          </div>
+          <div class="f1-it i6"><span class="f1-n">07</span>
+            <div><b>Emergency contacts & SOS</b>
+              <p>Add the people you trust. One tap tells them where the vehicle is.</p>
+            </div>
+          </div>
+          <div class="f1-it i7"><span class="f1-n">08</span>
+            <div><b>Renewals</b>
+              <p>See when your plan ends and renew from the app, without visiting an office.</p>
+            </div>
           </div>
         </div>
-        <div class="stage-phone"><span class="halo" aria-hidden="true"></span>
-          <div class="tiltin">
-            <div class="phone" role="img" aria-label="Phone showing WP CAB-1234 moving at 42 km/h on Kandy Road">
-              <div class="screen"><svg class="map" viewBox="0 0 300 640" preserveAspectRatio="xMidYMid slice"
-                  aria-hidden="true">
-                  <rect width="300" height="640" fill="#EEF0F3" />
-                  <path d="M-10 490 C 60 470, 125 530, 190 500 S 290 450, 320 470 L320 660 L-10 660 Z" fill="#D9E6F2" />
-                  <rect x="180" y="114" width="96" height="76" rx="10" fill="#E2ECE3" />
-                  <rect x="18" y="290" width="66" height="56" rx="10" fill="#E2ECE3" />
-                  <g stroke="#fff" fill="none">
-                    <path d="M-10 220 L 320 160" stroke-width="15" />
-                    <path d="M114 -10 L 180 660" stroke-width="13" />
-                    <path d="M-10 390 L 320 352" stroke-width="9" />
-                    <path d="M38 -10 L 76 430" stroke-width="6" />
-                    <path d="M248 -10 L 266 450" stroke-width="6" />
-                  </g><text x="190" y="152" font-family="Inter, sans-serif" font-size="9" fill="#8A94A6"
-                    transform="rotate(-10 190 152)">Kandy Road</text>
-                </svg>
-                <div class="sbar" aria-hidden="true"><span>13:42</span><span>4G</span></div><span class="marker"
-                  aria-hidden="true"></span>
-                <div class="sheet">
-                  <div class="pane">
-                    <div class="prow"><span class="plate">WP CAB-1234</span><span class="pill mv">● Moving</span></div>
-                    <div class="prow" style="justify-content:flex-start;align-items:flex-end;gap:12px"><span
-                        class="speed">42<small> km/h</small></span><span class="where">Kandy Road,
-                        Kadawatha<br><span>Updated 12 s ago</span></span></div>
-                    <div class="pbtns"><span class="pbtn o">Share live</span><span class="pbtn">Trips</span></div>
+        <div class="f1-stage">
+          <div
+            style="position: relative;  width: 340px; height: 700px; border-radius: 60px; padding: 13px; box-sizing: border-box; background: linear-gradient(145deg, #4a505b 0%, #1a1d23 22%, #2b2f37 60%, #0d0f13 100%); box-shadow: 0 0 0 1.5px #5b616c inset, 0 60px 120px -30px rgba(0,0,0,.6)">
+            <span aria-hidden="true"
+              style="position: absolute; left: -3px; top: 150px; width: 4px; height: 64px; border-radius: 2px; background: #2b2f37"></span>
+            <span aria-hidden="true"
+              style="position: absolute; right: -3px; top: 200px; width: 4px; height: 96px; border-radius: 2px; background: #2b2f37"></span>
+            <div role="img" aria-label="The ShaloTrack app, one feature per screen"
+              style="position: relative; width: 100%; height: 100%; border-radius: 48px; overflow: hidden; background: #FFFFFF">
+              <div class="f1-scr s0"><svg viewBox="0 0 314 674" aria-hidden="true"
+                  style="position: absolute; inset: 0; width: 100%; height: 100%">
+                  <rect width="314" height="674" fill="#EEF0F3"></rect>
+                  <path d="M-10 540 C 60 520, 130 580, 200 550 S 300 500, 330 520 L330 690 L-10 690 Z" fill="#D9E6F2">
+                  </path>
+                  <rect x="190" y="120" width="100" height="80" rx="10" fill="#E2ECE3"></rect>
+                  <rect x="20" y="300" width="70" height="60" rx="10" fill="#E2ECE3"></rect>
+                  <g stroke="#FFFFFF" fill="none">
+                    <path d="M-10 230 L 330 170" stroke-width="16"></path>
+                    <path d="M120 -10 L 190 690" stroke-width="14"></path>
+                    <path d="M-10 410 L 330 370" stroke-width="10"></path>
+                    <path d="M40 -10 L 80 450" stroke-width="6"></path>
+                    <path d="M260 -10 L 280 470" stroke-width="6"></path>
+                  </g>
+                  <text x="196" y="160" font-family="Inter" font-size="9" fill="#8A94A6"
+                    transform="rotate(-10 196 160)">Baseline Road</text>
+                </svg><span
+                  style="position: absolute; left: 140px; top: 236px; width: 38px; height: 38px; border-radius: 50%; background: #021F4A; border: 4px solid #16A34A; box-sizing: border-box; box-shadow: 0 0 0 9px rgba(22,163,74,.18)"></span>
+                <div
+                  style="position: absolute; left: 0; right: 0; bottom: 0; height: 230px; background: #FFFFFF; border-radius: 26px 26px 0 0; box-shadow: 0 -6px 24px rgba(2,31,74,.10); padding: 26px 20px 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px">
+                  <span
+                    style="position: absolute; left: 50%; top: 10px; width: 36px; height: 4px; margin-left: -18px; border-radius: 2px; background: #D0D5DD"></span>
+                  <div style="display: flex; justify-content: space-between; align-items: center"><span
+                      style="padding: 3px 8px; border: 1.5px solid #0F1E36; border-radius: 6px; font-family: Archivo, sans-serif; font-stretch: 80%; font-weight: 800; font-size: 14px; white-space: nowrap">WP
+                      CAB-1234</span><span
+                      style="padding: 4px 10px; border-radius: 999px; background: #ECFDF3; color: #15803D; font-size: 12px; font-weight: 600; white-space: nowrap">●
+                      Moving</span></div>
+                  <div style="display: flex; align-items: flex-end; gap: 14px"><span
+                      style="font-family: Archivo, sans-serif; font-stretch: 85%; font-weight: 700; font-size: 44px; line-height: 1">42<span
+                        style="font-size: 14px; color: #667085"> km/h</span></span><span
+                      style="font-size: 13px; line-height: 1.35; color: #475467">Kandy Road, Kadawatha<br><span
+                        style="color: #667085">Updated 12 s ago</span></span></div>
+                  <div style="display: flex; gap: 8px; margin-top: auto"><span
+                      style="flex: 1.3; height: 44px; border-radius: 12px; background: #FA6908; color: #021F4A; font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center">Share
+                      live</span><span
+                      style="flex: 1; height: 44px; border-radius: 12px; border: 1.5px solid #021F4A; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center">Trips</span>
                   </div>
                 </div>
+              </div>
+              <div class="f1-scr s1">
+                <div
+                  style="position: absolute; left: 0; right: 0; top: 48px; padding: 14px 22px 10px; font-family: Archivo, sans-serif; font-stretch: 85%; font-weight: 800; font-size: 26px; color: #021F4A">
+                  Alerts</div>
+                <div style="position: absolute; left: 22px; right: 22px; top: 104px">
+                  <div
+                    style="display: flex; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid #EEF0F3">
+                    <span
+                      style="width: 36px; height: 36px; border-radius: 10px; background: #E5484D1F; flex-shrink: 0; display: flex; align-items: center; justify-content: center"><span
+                        style="width: 10px; height: 10px; border-radius: 50%; background: #E5484D"></span></span>
+                    <div style="flex: 1; min-width: 0"><b style="font-size: 14px; display: block">Overspeed · 94
+                        km/h</b><span style="font-size: 12px; color: #667085">CP BHA-772 · A1, Nittambuwa</span></div>
+                    <span style="font-size: 12px; color: #667085; white-space: nowrap">13:05</span>
+                  </div>
+                  <div
+                    style="display: flex; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid #EEF0F3">
+                    <span
+                      style="width: 36px; height: 36px; border-radius: 10px; background: #2563EB1F; flex-shrink: 0; display: flex; align-items: center; justify-content: center"><span
+                        style="width: 10px; height: 10px; border-radius: 50%; background: #2563EB"></span></span>
+                    <div style="flex: 1; min-width: 0"><b style="font-size: 14px; display: block">Ignition on</b><span
+                        style="font-size: 12px; color: #667085">WP CAB-1234 · parked at Home</span></div><span
+                      style="font-size: 12px; color: #667085; white-space: nowrap">02:14</span>
+                  </div>
+                  <div
+                    style="display: flex; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid #EEF0F3">
+                    <span
+                      style="width: 36px; height: 36px; border-radius: 10px; background: #E5484D1F; flex-shrink: 0; display: flex; align-items: center; justify-content: center"><span
+                        style="width: 10px; height: 10px; border-radius: 50%; background: #E5484D"></span></span>
+                    <div style="flex: 1; min-width: 0"><b style="font-size: 14px; display: block">Power
+                        disconnected</b><span style="font-size: 12px; color: #667085">WP CAB-1234 · power wire
+                        cut</span></div><span style="font-size: 12px; color: #667085; white-space: nowrap">02:16</span>
+                  </div>
+                  <div
+                    style="display: flex; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid #EEF0F3">
+                    <span
+                      style="width: 36px; height: 36px; border-radius: 10px; background: #F59E0B1F; flex-shrink: 0; display: flex; align-items: center; justify-content: center"><span
+                        style="width: 10px; height: 10px; border-radius: 50%; background: #F59E0B"></span></span>
+                    <div style="flex: 1; min-width: 0"><b style="font-size: 14px; display: block">Device
+                        offline</b><span style="font-size: 12px; color: #667085">NC PE-4410 · last seen 47 min
+                        ago</span></div><span style="font-size: 12px; color: #667085; white-space: nowrap">11:40</span>
+                  </div>
+                </div>
+              </div>
+              <div class="f1-scr s2"><svg viewBox="0 0 314 330" aria-hidden="true"
+                  style="position: absolute; left: 0; top: 0; width: 314px; height: 330px">
+                  <rect width="314" height="330" fill="#EEF0F3"></rect>
+                  <rect x="190" y="70" width="100" height="70" rx="10" fill="#E2ECE3"></rect>
+                  <g stroke="#FFFFFF" fill="none">
+                    <path d="M-10 170 L 330 120" stroke-width="14"></path>
+                    <path d="M110 -10 L 170 340" stroke-width="12"></path>
+                    <path d="M-10 270 L 330 250" stroke-width="8"></path>
+                  </g>
+                  <path d="M40 290 C 90 250, 120 190, 150 150 S 230 90, 280 60" fill="none" stroke="#FA6908"
+                    stroke-width="5" stroke-linecap="round"></path>
+                  <circle cx="40" cy="290" r="7" fill="#021F4A"></circle>
+                  <circle cx="280" cy="60" r="7" fill="#FA6908"></circle>
+                </svg>
+                <div style="position: absolute; left: 22px; right: 22px; top: 342px">
+                  <div style="height: 6px; border-radius: 3px; background: #EEF0F3">
+                    <div style="width: 62%; height: 6px; border-radius: 3px; background: #FA6908"></div>
+                  </div>
+                  <p
+                    style="margin: 14px 0 4px; font-size: 12px; color: #667085; font-family: 'JetBrains Mono', monospace; letter-spacing: .1em">
+                    TODAY · 3 TRIPS</p>
+                  <div
+                    style="display: flex; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid #EEF0F3">
+                    <span
+                      style="width: 36px; height: 36px; border-radius: 10px; background: #021F4A1F; flex-shrink: 0; display: flex; align-items: center; justify-content: center"><span
+                        style="width: 10px; height: 10px; border-radius: 50%; background: #021F4A"></span></span>
+                    <div style="flex: 1; min-width: 0"><b style="font-size: 14px; display: block">Home → Office</b><span
+                        style="font-size: 12px; color: #667085">08:12 – 08:47</span></div><span
+                      style="font-size: 12px; color: #667085; white-space: nowrap">35 min</span>
+                  </div>
+                  <div
+                    style="display: flex; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid #EEF0F3">
+                    <span
+                      style="width: 36px; height: 36px; border-radius: 10px; background: #021F4A1F; flex-shrink: 0; display: flex; align-items: center; justify-content: center"><span
+                        style="width: 10px; height: 10px; border-radius: 50%; background: #021F4A"></span></span>
+                    <div style="flex: 1; min-width: 0"><b style="font-size: 14px; display: block">Office →
+                        Lunch</b><span style="font-size: 12px; color: #667085">12:30 – 12:52</span></div><span
+                      style="font-size: 12px; color: #667085; white-space: nowrap">22 min</span>
+                  </div>
+                  <div
+                    style="display: flex; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid #EEF0F3">
+                    <span
+                      style="width: 36px; height: 36px; border-radius: 10px; background: #021F4A1F; flex-shrink: 0; display: flex; align-items: center; justify-content: center"><span
+                        style="width: 10px; height: 10px; border-radius: 50%; background: #021F4A"></span></span>
+                    <div style="flex: 1; min-width: 0"><b style="font-size: 14px; display: block">Office → Home</b><span
+                        style="font-size: 12px; color: #667085">17:40 – 18:31</span></div><span
+                      style="font-size: 12px; color: #667085; white-space: nowrap">51 min</span>
+                  </div>
+                </div>
+              </div>
+              <div class="f1-scr s3"><svg viewBox="0 0 314 330" aria-hidden="true"
+                  style="position: absolute; left: 0; top: 0; width: 314px; height: 330px">
+                  <rect width="314" height="330" fill="#EEF0F3"></rect>
+                  <rect x="190" y="70" width="100" height="70" rx="10" fill="#E2ECE3"></rect>
+                  <g stroke="#FFFFFF" fill="none">
+                    <path d="M-10 170 L 330 120" stroke-width="14"></path>
+                    <path d="M110 -10 L 170 340" stroke-width="12"></path>
+                    <path d="M-10 270 L 330 250" stroke-width="8"></path>
+                  </g>
+                  <circle cx="160" cy="160" r="78" fill="rgba(250,105,8,.10)" stroke="#FA6908" stroke-width="2.5"
+                    stroke-dasharray="7 6"></circle>
+                  <circle cx="160" cy="160" r="9" fill="#021F4A"></circle><text x="160" y="196" text-anchor="middle"
+                    font-family="Inter" font-size="12" font-weight="700" fill="#021F4A">Home</text>
+                </svg>
+                <div style="position: absolute; left: 22px; right: 22px; top: 342px">
+                  <p
+                    style="margin: 4px 0; font-size: 12px; color: #667085; font-family: 'JetBrains Mono', monospace; letter-spacing: .1em">
+                    PLACES</p>
+                  <div
+                    style="display: flex; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid #EEF0F3">
+                    <span
+                      style="width: 36px; height: 36px; border-radius: 10px; background: #16A34A1F; flex-shrink: 0; display: flex; align-items: center; justify-content: center"><span
+                        style="width: 10px; height: 10px; border-radius: 50%; background: #16A34A"></span></span>
+                    <div style="flex: 1; min-width: 0"><b style="font-size: 14px; display: block">Arrived at
+                        Home</b><span style="font-size: 12px; color: #667085">WP CAB-1234</span></div><span
+                      style="font-size: 12px; color: #667085; white-space: nowrap">18:31</span>
+                  </div>
+                  <div
+                    style="display: flex; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid #EEF0F3">
+                    <span
+                      style="width: 36px; height: 36px; border-radius: 10px; background: #021F4A1F; flex-shrink: 0; display: flex; align-items: center; justify-content: center"><span
+                        style="width: 10px; height: 10px; border-radius: 50%; background: #021F4A"></span></span>
+                    <div style="flex: 1; min-width: 0"><b style="font-size: 14px; display: block">Left Office</b><span
+                        style="font-size: 12px; color: #667085">WP CAB-1234</span></div><span
+                      style="font-size: 12px; color: #667085; white-space: nowrap">17:40</span>
+                  </div>
+                  <div
+                    style="display: flex; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid #EEF0F3">
+                    <span
+                      style="width: 36px; height: 36px; border-radius: 10px; background: #021F4A1F; flex-shrink: 0; display: flex; align-items: center; justify-content: center"><span
+                        style="width: 10px; height: 10px; border-radius: 50%; background: #021F4A"></span></span>
+                    <div style="flex: 1; min-width: 0"><b style="font-size: 14px; display: block">Arrived at
+                        Office</b><span style="font-size: 12px; color: #667085">WP CAB-1234</span></div><span
+                      style="font-size: 12px; color: #667085; white-space: nowrap">08:47</span>
+                  </div>
+                </div>
+              </div>
+              <div class="f1-scr s4">
+                <div
+                  style="position: absolute; left: 0; right: 0; top: 48px; padding: 14px 22px 10px; font-family: Archivo, sans-serif; font-stretch: 85%; font-weight: 800; font-size: 26px; color: #021F4A">
+                  Sharing</div>
+                <div style="position: absolute; left: 22px; right: 22px; top: 108px">
+                  <div
+                    style="display: flex; justify-content: space-between; align-items: center; padding: 14px; border-radius: 14px; background: #F6F7F9">
+                    <span
+                      style="padding: 3px 8px; border: 1.5px solid #0F1E36; border-radius: 6px; font-family: Archivo, sans-serif; font-stretch: 80%; font-weight: 800; font-size: 14px; white-space: nowrap">WP
+                      CAB-1234</span><span style="font-size: 12px; color: #667085">2 people</span>
+                  </div>
+                  <p
+                    style="margin: 18px 0 2px; font-size: 12px; color: #667085; font-family: 'JetBrains Mono', monospace; letter-spacing: .1em">
+                    SHARED WITH</p>
+                  <div
+                    style="display: flex; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid #EEF0F3">
+                    <span
+                      style="width: 36px; height: 36px; border-radius: 10px; background: #16A34A1F; flex-shrink: 0; display: flex; align-items: center; justify-content: center"><span
+                        style="width: 10px; height: 10px; border-radius: 50%; background: #16A34A"></span></span>
+                    <div style="flex: 1; min-width: 0"><b style="font-size: 14px; display: block">Nimali</b><span
+                        style="font-size: 12px; color: #667085">+94 77 ••• •• 21</span></div><span
+                      style="font-size: 12px; color: #667085; white-space: nowrap">Accepted</span>
+                  </div>
+                  <div
+                    style="display: flex; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid #EEF0F3">
+                    <span
+                      style="width: 36px; height: 36px; border-radius: 10px; background: #F59E0B1F; flex-shrink: 0; display: flex; align-items: center; justify-content: center"><span
+                        style="width: 10px; height: 10px; border-radius: 50%; background: #F59E0B"></span></span>
+                    <div style="flex: 1; min-width: 0"><b style="font-size: 14px; display: block">Kasun</b><span
+                        style="font-size: 12px; color: #667085">+94 71 ••• •• 08 · expires in 14 days</span></div><span
+                      style="font-size: 12px; color: #667085; white-space: nowrap">Pending</span>
+                  </div>
+                  <div
+                    style="margin-top: 18px; height: 46px; border-radius: 12px; background: #FA6908; color: #021F4A; font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center">
+                    Invite by phone number</div>
+                </div>
+              </div>
+              <div class="f1-scr s5">
+                <div
+                  style="position: absolute; left: 0; right: 0; top: 48px; padding: 14px 22px 10px; font-family: Archivo, sans-serif; font-stretch: 85%; font-weight: 800; font-size: 26px; color: #021F4A">
+                  Reports</div>
+                <div style="position: absolute; left: 22px; right: 22px; top: 108px">
+                  <div style="display: grid; grid-template-columns: repeat(3,1fr); gap: 8px">
+                    <div style="padding: 12px 10px; border-radius: 12px; background: #F6F7F9"><span
+                        style="font-size: 11px; color: #667085">Distance</span><b
+                        style="display: block; font-family: Archivo, sans-serif; font-size: 22px; color: #021F4A">412
+                        km</b></div>
+                    <div style="padding: 12px 10px; border-radius: 12px; background: #F6F7F9"><span
+                        style="font-size: 11px; color: #667085">Stops</span><b
+                        style="display: block; font-family: Archivo, sans-serif; font-size: 22px; color: #021F4A">37</b>
+                    </div>
+                    <div style="padding: 12px 10px; border-radius: 12px; background: #F6F7F9"><span
+                        style="font-size: 11px; color: #667085">Alerts</span><b
+                        style="display: block; font-family: Archivo, sans-serif; font-size: 22px; color: #021F4A">3</b>
+                    </div>
+                  </div>
+                  <div style="display: flex; align-items: flex-end; gap: 10px; height: 150px; margin: 22px 4px 8px">
+                    <span style="flex: 1; height: 42%; border-radius: 6px 6px 2px 2px; background: #C7D2E4"></span><span
+                      style="flex: 1; height: 64%; border-radius: 6px 6px 2px 2px; background: #C7D2E4"></span><span
+                      style="flex: 1; height: 55%; border-radius: 6px 6px 2px 2px; background: #C7D2E4"></span><span
+                      style="flex: 1; height: 80%; border-radius: 6px 6px 2px 2px; background: #C7D2E4"></span><span
+                      style="flex: 1; height: 96%; border-radius: 6px 6px 2px 2px; background: #FA6908"></span><span
+                      style="flex: 1; height: 38%; border-radius: 6px 6px 2px 2px; background: #C7D2E4"></span><span
+                      style="flex: 1; height: 22%; border-radius: 6px 6px 2px 2px; background: #C7D2E4"></span>
+                  </div>
+                  <div
+                    style="display: flex; justify-content: space-between; font-size: 11px; color: #667085; padding: 0 6px">
+                    <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
+                  </div>
+                  <div style="display: flex; gap: 8px; margin-top: 18px"><span
+                      style="flex: 1; height: 42px; border-radius: 12px; border: 1.5px solid #021F4A; font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center">Compare</span><span
+                      style="flex: 1; height: 42px; border-radius: 12px; border: 1.5px solid #021F4A; font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center">Export</span>
+                  </div>
+                </div>
+              </div>
+              <div class="f1-scr s6">
+                <div
+                  style="position: absolute; left: 0; right: 0; top: 48px; padding: 14px 22px 10px; font-family: Archivo, sans-serif; font-stretch: 85%; font-weight: 800; font-size: 26px; color: #021F4A">
+                  Emergency</div>
+                <div style="position: absolute; left: 22px; right: 22px; top: 108px">
+                  <p
+                    style="margin: 0 0 2px; font-size: 12px; color: #667085; font-family: 'JetBrains Mono', monospace; letter-spacing: .1em">
+                    PEOPLE YOU TRUST</p>
+                  <div
+                    style="display: flex; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid #EEF0F3">
+                    <span
+                      style="width: 36px; height: 36px; border-radius: 10px; background: #021F4A1F; flex-shrink: 0; display: flex; align-items: center; justify-content: center"><span
+                        style="width: 10px; height: 10px; border-radius: 50%; background: #021F4A"></span></span>
+                    <div style="flex: 1; min-width: 0"><b style="font-size: 14px; display: block">Nimali</b><span
+                        style="font-size: 12px; color: #667085">+94 77 ••• •• 21</span></div><span
+                      style="font-size: 12px; color: #667085; white-space: nowrap"></span>
+                  </div>
+                  <div
+                    style="display: flex; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid #EEF0F3">
+                    <span
+                      style="width: 36px; height: 36px; border-radius: 10px; background: #021F4A1F; flex-shrink: 0; display: flex; align-items: center; justify-content: center"><span
+                        style="width: 10px; height: 10px; border-radius: 50%; background: #021F4A"></span></span>
+                    <div style="flex: 1; min-width: 0"><b style="font-size: 14px; display: block">Kasun</b><span
+                        style="font-size: 12px; color: #667085">+94 71 ••• •• 08</span></div><span
+                      style="font-size: 12px; color: #667085; white-space: nowrap"></span>
+                  </div>
+                  <div
+                    style="margin: 34px auto 0; width: 170px; height: 170px; border-radius: 50%; background: #E5484D; box-shadow: 0 0 0 14px rgba(229,72,77,.15), 0 0 0 30px rgba(229,72,77,.07); color: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center">
+                    <b style="font-family: Archivo, sans-serif; font-size: 38px; letter-spacing: .04em">SOS</b><span
+                      style="font-size: 12px">Send location</span>
+                  </div>
+                </div>
+              </div>
+              <div class="f1-scr s7">
+                <div
+                  style="position: absolute; left: 0; right: 0; top: 48px; padding: 14px 22px 10px; font-family: Archivo, sans-serif; font-stretch: 85%; font-weight: 800; font-size: 26px; color: #021F4A">
+                  Renewals</div>
+                <div style="position: absolute; left: 22px; right: 22px; top: 108px">
+                  <div style="padding: 18px; border-radius: 16px; background: #021F4A; color: #FFFFFF">
+                    <div style="display: flex; justify-content: space-between; align-items: center"><b
+                        style="font-size: 15px">1 year plan</b><span
+                        style="padding: 4px 10px; border-radius: 999px; background: #ECFDF3; color: #15803D; font-size: 12px; font-weight: 600; white-space: nowrap">Active</span>
+                    </div>
+                    <p style="margin: 14px 0 8px; font-size: 13px; color: #C7D2E4">WP CAB-1234 · ends 14 Mar 2027</p>
+                    <div style="height: 6px; border-radius: 3px; background: rgba(255,255,255,.15)">
+                      <div style="width: 28%; height: 6px; border-radius: 3px; background: #FA6908"></div>
+                    </div>
+                  </div>
+                  <div
+                    style="margin-top: 18px; height: 50px; border-radius: 12px; background: #FA6908; color: #021F4A; font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center">
+                    Renew · LKR 2,999</div>
+                  <p style="margin: 14px 0 0; font-size: 12px; line-height: 1.6; color: #667085; text-align: center">2
+                    years LKR 5,499 · 3 years LKR 7,999</p>
+                </div>
+              </div>
+              <div aria-hidden="true"
+                style="position: absolute; left: 0; right: 0; top: 0; height: 48px; display: flex; align-items: center; justify-content: space-between; padding: 0 30px; font-size: 13px; font-weight: 600; color: #0F1E36; z-index: 5">
+                <span>13:42</span><span
+                  style="position: absolute; left: 50%; top: 11px; width: 104px; height: 30px; margin-left: -52px; border-radius: 20px; background: #000"></span><span>4G</span>
               </div>
             </div>
           </div>
         </div>
-        <div class="col r">
-          <div class="up">
-            <p class="mono">At a glance</p>
-            <p>Moving, idling, parked or offline — in one colour.</p>
+      </div>
+    </section>
+    <section class="f2-wrap" aria-label="Five status colours">
+      <div class="f2-pin">
+        <div class="f2-text">
+          <p class="rv-mono" style="color: #FA6908; margin-bottom: 22px">FIVE COLOURS. ONE MEANING EACH.</p>
+          <div class="f2-names" aria-hidden="true">
+            <div class="k0">
+              <p class="rv-disp" style="font-size: 120px; color: #16A34A; margin-bottom: 10px">Moving.</p>
+              <p style="margin: 0; font-size: 24px; color: #475467">Engine on, on the road.</p>
+            </div>
+            <div class="k1">
+              <p class="rv-disp" style="font-size: 120px; color: #2563EB; margin-bottom: 10px">Idling.</p>
+              <p style="margin: 0; font-size: 24px; color: #475467">Engine on, not moving.</p>
+            </div>
+            <div class="k2">
+              <p class="rv-disp" style="font-size: 120px; color: #021F4A; margin-bottom: 10px">Parked.</p>
+              <p style="margin: 0; font-size: 24px; color: #475467">Ignition off.</p>
+            </div>
+            <div class="k3">
+              <p class="rv-disp" style="font-size: 120px; color: #F59E0B; margin-bottom: 10px">Offline.</p>
+              <p style="margin: 0; font-size: 24px; color: #475467">Last position kept.</p>
+            </div>
+            <div class="k4">
+              <p class="rv-disp" style="font-size: 120px; color: #E5484D; margin-bottom: 10px">Alert.</p>
+              <p style="margin: 0; font-size: 24px; color: #475467">Needs your attention.</p>
+            </div>
           </div>
-          <div class="up">
-            <p class="mono">Trips</p>
-            <p>Every journey kept for 90 days, ready to replay.</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; margin: 40px 0 22px"><span class="f2-chip k0"><span
+                style="width: 10px; height: 10px; border-radius: 50%; background: #16A34A"></span>Moving</span><span
+              class="f2-chip k1"><span
+                style="width: 10px; height: 10px; border-radius: 50%; background: #2563EB"></span>Idling</span><span
+              class="f2-chip k2"><span
+                style="width: 10px; height: 10px; border-radius: 50%; background: #021F4A"></span>Parked</span><span
+              class="f2-chip k3"><span
+                style="width: 10px; height: 10px; border-radius: 50%; background: #F59E0B"></span>Offline</span><span
+              class="f2-chip k4"><span
+                style="width: 10px; height: 10px; border-radius: 50%; background: #E5484D"></span>Alert</span></div>
+          <p style="margin: 0; max-width: 520px; font-size: 17px; line-height: 1.55; color: #475467">The same status
+            language on the web, in the app and in every alert, so anyone on your team reads the map at a glance.</p>
+          <ul class="vh">
+            <li>Moving: engine on, on the road</li>
+            <li>Idling: engine on, not moving</li>
+            <li>Parked: ignition off</li>
+            <li>Offline: last position kept</li>
+            <li>Alert: needs your attention</li>
+          </ul>
+        </div>
+        <div class="f2-stage">
+          <div role="img" aria-label="One vehicle marker changing through the five status colours"
+            style="position: relative; width: 560px; height: 560px; border-radius: 32px; overflow: hidden; background: #EEF0F3; box-shadow: 0 40px 80px -40px rgba(2,31,74,.35)">
+            <svg viewBox="0 0 560 560" aria-hidden="true"
+              style="position: absolute; inset: 0; width: 100%; height: 100%">
+              <rect x="330" y="60" width="170" height="120" rx="16" fill="#E2ECE3"></rect>
+              <rect x="50" y="380" width="140" height="110" rx="16" fill="#E2ECE3"></rect>
+              <path d="M-10 470 C 120 430, 250 500, 380 460 S 520 420, 570 440 L570 570 L-10 570 Z" fill="#D9E6F2">
+              </path>
+              <g stroke="#FFFFFF" fill="none">
+                <path d="M-10 370 L 570 190" stroke-width="22"></path>
+                <path d="M150 -10 L 330 570" stroke-width="18"></path>
+                <path d="M-10 250 L 570 300" stroke-width="10"></path>
+              </g>
+            </svg>
+            <div class="f2-car"><span class="f2-pulse"
+                style="position: absolute; left: 50%; top: 50%; width: 150px; height: 150px; margin: -75px 0 0 -75px; border-radius: 50%; border: 3px solid #E5484D"></span><span
+                class="f2-ring"></span></div>
           </div>
         </div>
       </div>
     </section>
-
-    <section class="wrap sec">
-      <div class="sec-head">
-        <h2 class="h2 up">Eight things, done properly.</h2>
-        <p class="body up">No dashboards full of charts nobody reads. Each feature answers a question owners and fleet
-          managers actually ask.</p>
-      </div>
-      <div class="nlist">
-        <article class="up" id="live"><span class="k" aria-hidden="true">01</span>
-          <h3 class="h3">Live tracking</h3>
-          <p class="body">Position, speed, ignition and signal for every vehicle, updated every twenty seconds while it
-            moves.</p><span class="mono tag">Android · Web</span>
-        </article>
-        <article class="up" id="alerts"><span class="k" aria-hidden="true">02</span>
-          <h3 class="h3">Alerts</h3>
-          <p class="body">Overspeed, ignition at odd hours, a cut power wire, a device that stops reporting — pushed to
-            your phone.</p><span class="mono tag">Android</span>
-        </article>
-        <article class="up" id="history"><span class="k" aria-hidden="true">03</span>
-          <h3 class="h3">Trip history &amp; replay</h3>
-          <p class="body">Every trip and stop kept for 90 days. Replay any journey on the map, stop by stop.</p><span
-            class="mono tag">Android · Web</span>
-        </article>
-        <article class="up" id="places"><span class="k" aria-hidden="true">04</span>
-          <h3 class="h3">Places &amp; geofences</h3>
-          <p class="body">Save home, office or depot and know when a vehicle arrives or leaves.</p><span
-            class="mono tag">Android · Web</span>
-        </article>
-        <article class="up" id="sharing"><span class="k" aria-hidden="true">05</span>
-          <h3 class="h3">Private sharing</h3>
-          <p class="body">Invite someone by phone number. They follow one vehicle, never your account. Revoke any time.
-          </p><span class="mono tag">Android · Web</span>
-        </article>
-        <article class="up" id="reports"><span class="k" aria-hidden="true">06</span>
-          <h3 class="h3">Reports</h3>
-          <p class="body">Distance, stops, alerts and statistics per vehicle. Compare vehicles side by side and export.
-          </p><span class="mono tag">Android · Web</span>
-        </article>
-        <article class="up" id="sos"><span class="k" aria-hidden="true">07</span>
-          <h3 class="h3">Emergency contacts &amp; SOS</h3>
-          <p class="body">Add the people you trust. One tap tells them where the vehicle is.</p><span
-            class="mono tag">Android</span>
-        </article>
-        <article class="up" id="renewals"><span class="k" aria-hidden="true">08</span>
-          <h3 class="h3">Renewals</h3>
-          <p class="body">See when your plan ends and renew from the app, without visiting an office.</p><span
-            class="mono tag">Android</span>
-        </article>
-      </div>
-    </section>
-
-    <section class="bg-white">
-      <div class="wrap sec g12" style="align-items:center">
-        <div class="c1-5">
-          <h2 class="h2 up" style="margin-bottom:20px">Five colours.<br>One meaning each.</h2>
-          <p class="body up" style="font-size:19px">The same status language on the web, in the app and in every alert,
-            so anyone on your team reads the map at a glance.</p>
+    <section class="f3-sec" aria-label="Android app and Fleet web portal">
+      <div class="f3-row">
+        <div class="f3-phone">
+          <div
+            style="position: relative;  width: 340px; height: 700px; border-radius: 60px; padding: 13px; box-sizing: border-box; background: linear-gradient(145deg, #4a505b 0%, #1a1d23 22%, #2b2f37 60%, #0d0f13 100%); box-shadow: 0 0 0 1.5px #5b616c inset, 0 60px 120px -30px rgba(0,0,0,.6)">
+            <span aria-hidden="true"
+              style="position: absolute; left: -3px; top: 150px; width: 4px; height: 64px; border-radius: 2px; background: #2b2f37"></span>
+            <span aria-hidden="true"
+              style="position: absolute; right: -3px; top: 200px; width: 4px; height: 96px; border-radius: 2px; background: #2b2f37"></span>
+            <div role="img" aria-label="WP CAB-1234 in the Android app"
+              style="position: relative; width: 100%; height: 100%; border-radius: 48px; overflow: hidden; background: #FFFFFF">
+              <svg viewBox="0 0 314 674" aria-hidden="true"
+                style="position: absolute; inset: 0; width: 100%; height: 100%">
+                <rect width="314" height="674" fill="#EEF0F3"></rect>
+                <path d="M-10 540 C 60 520, 130 580, 200 550 S 300 500, 330 520 L330 690 L-10 690 Z" fill="#D9E6F2">
+                </path>
+                <rect x="190" y="120" width="100" height="80" rx="10" fill="#E2ECE3"></rect>
+                <rect x="20" y="300" width="70" height="60" rx="10" fill="#E2ECE3"></rect>
+                <g stroke="#FFFFFF" fill="none">
+                  <path d="M-10 230 L 330 170" stroke-width="16"></path>
+                  <path d="M120 -10 L 190 690" stroke-width="14"></path>
+                  <path d="M-10 410 L 330 370" stroke-width="10"></path>
+                  <path d="M40 -10 L 80 450" stroke-width="6"></path>
+                  <path d="M260 -10 L 280 470" stroke-width="6"></path>
+                </g>
+                <text x="196" y="160" font-family="Inter" font-size="9" fill="#8A94A6"
+                  transform="rotate(-10 196 160)">Baseline Road</text>
+              </svg><span
+                style="position: absolute; left: 140px; top: 236px; width: 38px; height: 38px; border-radius: 50%; background: #021F4A; border: 4px solid #16A34A; box-sizing: border-box; box-shadow: 0 0 0 9px rgba(22,163,74,.18)"></span>
+              <div
+                style="position: absolute; left: 0; right: 0; bottom: 0; height: 230px; background: #FFFFFF; border-radius: 26px 26px 0 0; box-shadow: 0 -6px 24px rgba(2,31,74,.10); padding: 26px 20px 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px">
+                <span
+                  style="position: absolute; left: 50%; top: 10px; width: 36px; height: 4px; margin-left: -18px; border-radius: 2px; background: #D0D5DD"></span>
+                <div style="display: flex; justify-content: space-between; align-items: center"><span
+                    style="padding: 3px 8px; border: 1.5px solid #0F1E36; border-radius: 6px; font-family: Archivo, sans-serif; font-stretch: 80%; font-weight: 800; font-size: 14px; white-space: nowrap">WP
+                    CAB-1234</span><span
+                    style="padding: 4px 10px; border-radius: 999px; background: #ECFDF3; color: #15803D; font-size: 12px; font-weight: 600; white-space: nowrap">●
+                    Moving</span></div>
+                <div style="display: flex; align-items: flex-end; gap: 14px"><span
+                    style="font-family: Archivo, sans-serif; font-stretch: 85%; font-weight: 700; font-size: 44px; line-height: 1">42<span
+                      style="font-size: 14px; color: #667085"> km/h</span></span><span
+                    style="font-size: 13px; line-height: 1.35; color: #475467">Kandy Road, Kadawatha<br><span
+                      style="color: #667085">Updated 12 s ago</span></span></div>
+                <div style="display: flex; gap: 8px; margin-top: auto"><span
+                    style="flex: 1.3; height: 44px; border-radius: 12px; background: #FA6908; color: #021F4A; font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center">Share
+                    live</span><span
+                    style="flex: 1; height: 44px; border-radius: 12px; border: 1.5px solid #021F4A; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center">Trips</span>
+                </div>
+              </div>
+              <div aria-hidden="true"
+                style="position: absolute; left: 0; right: 0; top: 0; height: 48px; display: flex; align-items: center; justify-content: space-between; padding: 0 30px; font-size: 13px; font-weight: 600; color: #0F1E36; z-index: 5">
+                <span>13:42</span><span
+                  style="position: absolute; left: 50%; top: 11px; width: 104px; height: 30px; margin-left: -52px; border-radius: 20px; background: #000"></span><span>4G</span>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="c7-6 status-list">
-          <div class="s-mv up"><i></i><b>Moving</b><span>engine on, on the road</span></div>
-          <div class="s-id up"><i></i><b>Idling</b><span>engine on, not moving</span></div>
-          <div class="s-pk up"><i></i><b>Parked</b><span>ignition off</span></div>
-          <div class="s-of up"><i></i><b>Offline</b><span>last position kept</span></div>
-          <div class="s-al up"><i></i><b>Alert</b><span>needs your attention</span></div>
+        <div class="f3-lap" role="img" aria-label="The same vehicle on the Fleet web portal">
+          <div
+            style="width: 760px; height: 475px; border-radius: 18px 18px 4px 4px; padding: 12px; box-sizing: border-box; background: #0d0f13; box-shadow: 0 0 0 1.5px #3a3f48 inset, 0 40px 80px -40px rgba(2,31,74,.5)">
+            <div
+              style="width: 100%; height: 100%; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column; background: #EEF0F3">
+              <div
+                style="height: 34px; flex-shrink: 0; background: #021F4A; display: flex; align-items: center; gap: 12px; padding: 0 14px; color: #FFFFFF; font-size: 11px; white-space: nowrap">
+                <img src="IMG/logo-lockup-light.png" alt="" width="75" height="12"
+                  style="height: 12px; width: auto"><b>Live map</b><span style="color: #A9B6CA">Trips</span><span
+                  style="color: #A9B6CA">Reports</span>
+              </div>
+              <div style="flex: 1; display: flex; min-height: 0">
+                <div
+                  style="width: 30%; background: #FFFFFF; border-right: 1px solid #E4E7EC; padding: 10px; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px">
+                  <div style="padding: 8px; border-radius: 8px; background: #EEF1F6"><b
+                      style="font-family: Archivo, sans-serif; font-size: 11px">WP CAB-1234</b><span
+                      style="display: block; font-size: 10px; color: #15803D; font-weight: 600">● 42 km/h · Kandy
+                      Road</span></div>
+                  <div style="padding: 8px; border-bottom: 1px solid #EEF0F3"><b
+                      style="font-family: Archivo, sans-serif; font-size: 11px">WP LH-5521</b><span
+                      style="display: block; font-size: 10px; color: #1D4ED8; font-weight: 600">● Idling</span></div>
+                  <div style="padding: 8px; border-bottom: 1px solid #EEF0F3"><b
+                      style="font-family: Archivo, sans-serif; font-size: 11px">WP KX-0937</b><span
+                      style="display: block; font-size: 10px; color: #021F4A; font-weight: 600">● Parked</span></div>
+                </div>
+                <div style="flex: 1; position: relative">
+                  <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"
+                    style="position: absolute; inset: 0; width: 100%; height: 100%">
+                    <rect width="400" height="300" fill="#EEF0F3"></rect>
+                    <g stroke="#FFFFFF" fill="none">
+                      <path d="M-10 150 L 410 100" stroke-width="12"></path>
+                      <path d="M180 -10 L 220 310" stroke-width="10"></path>
+                    </g>
+                    <path d="M210 290 C 205 230, 200 190, 200 140 S 260 80, 330 70" fill="none" stroke="#FA6908"
+                      stroke-width="4" stroke-linecap="round"></path>
+                  </svg>
+                  <span
+                    style="position: absolute; left: 50%; top: 46%; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; background: #021F4A; border: 3px solid #16A34A; box-sizing: border-box; box-shadow: 0 0 0 7px rgba(22,163,74,.18)"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div aria-hidden="true"
+            style="width: 840px; height: 16px; margin-left: -40px; border-radius: 0 0 16px 16px; background: linear-gradient(#d5d9df, #9ba1ab)">
+          </div>
+        </div>
+        <span class="f3-link">● SAME VEHICLE · SAME SECOND</span>
+      </div>
+      <div class="f3-caps">
+        <div>
+          <p class="rv-mono" style="color: #FA6908; margin-bottom: 12px">ANDROID APP</p>
+          <h2 class="rv-disp" style="font-size: 56px; color: #021F4A; margin-bottom: 14px">In your pocket.</h2>
+          <p style="margin: 0 0 20px; font-size: 18px; line-height: 1.5; color: #475467">Live position, alerts, sharing
+            and renewals on your phone.</p><span
+            style="display: inline-block; padding: 12px 18px; border-radius: 12px; border: 1.5px solid #021F4A; font-weight: 600">Coming
+            to Google Play</span>
+        </div>
+        <div>
+          <p class="rv-mono" style="color: #FA6908; margin-bottom: 12px">FLEET WEB PORTAL</p>
+          <h2 class="rv-disp" style="font-size: 56px; color: #021F4A; margin-bottom: 14px">On the big screen.</h2>
+          <p style="margin: 0 0 20px; font-size: 18px; line-height: 1.5; color: #475467">Every vehicle on one map,
+            reports and team access at fleet.shalotrack.com.</p><a href="https://fleet.shalotrack.com/login"
+            target="_blank" rel="noopener noreferrer"
+            style="display: inline-block; padding: 12px 18px; border-radius: 12px; background: #FA6908; color: #021F4A; font-weight: 700; text-decoration: none">Sign
+            in to Fleet</a>
         </div>
       </div>
-    </section>
-
-    <section class="wrap sec g2">
-      <article class="card up">
-        <p class="mono">Android app</p>
-        <h2 class="h3">In your pocket.</h2>
-        <p class="body" style="margin-bottom:32px">Live position, alerts, sharing and renewals on your phone.</p><span
-          class="tagpill">Coming to Google Play</span>
-      </article>
-      <article class="card navy up">
-        <p class="mono">Fleet web portal</p>
-        <h2 class="h3">On the big screen.</h2>
-        <p class="body" style="margin-bottom:32px">Every vehicle on one map, reports and team access at
-          fleet.shalotrack.com.</p><a class="btn btn-sm" style="background:#fff;color:var(--navy);font-weight:700"
-          href="https://fleet.shalotrack.com/login" target="_blank" rel="noopener noreferrer">Sign in to Fleet</a>
-      </article>
     </section>
 
     <section class="bg-navy cta-band" aria-label="Get started">
@@ -265,8 +702,8 @@
             href="warranty-and-support.html">Warranty &amp; support</a>
         </nav>
       </div>
-      <div class="f-base"><span>© <span data-year>2026</span> ShaloTrack (Pvt) Ltd. All rights reserved.</span><span
-          class="mono">Always connected · Colombo, Sri Lanka</span></div>
+      <div class="f-base"><span>© <span data-year>2026</span> SHALOTRACK LANKA (PVT) LTD. All rights
+          reserved.</span><span class="mono">Always connected · Ragama, Sri Lanka</span></div>
     </div>
   </footer>
 </body>
