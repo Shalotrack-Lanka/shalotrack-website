@@ -161,6 +161,47 @@ with sync_playwright() as p:
     page.click("nav.nav a[href='about.html']")
     check(page.url.endswith("/about.html"), "file://: header link opens about.html")
     ctx.close()
+
+    # 7. Home reveals: every pinned scene fits between the header and the bottom of the screen
+    PINS = [("n-wrap", "n-pin"), ("m-wrap", "m-pin"), ("i-wrap", "i-pin"), ("t-wrap", "t-pin")]
+    for w, h in [(1440, 900), (1280, 860), (1024, 768), (390, 844), (375, 667), (320, 640)]:
+        ctx = browser.new_context(viewport={"width": w, "height": h})
+        route_fonts(ctx)
+        page = ctx.new_page()
+        page.goto(BASE + "/", wait_until="load")
+        hdr = page.evaluate("document.querySelector('.site-header').getBoundingClientRect().bottom")
+        for wrap, pin in PINS:
+            for f in (0.1, 0.5, 0.95):
+                page.evaluate(f"""() => {{ const r = document.querySelector('.{wrap}').getBoundingClientRect();
+                    scrollTo({{top: r.top + scrollY + (r.height - innerHeight) * {f}, behavior: 'instant'}}); }}""")
+                page.wait_for_timeout(150)
+                box = page.evaluate(f"""() => {{ let t = 1e9, b = -1e9, l = 1e9, r = -1e9;
+                    for (const c of document.querySelector('.{pin}').children) {{ const q = c.getBoundingClientRect();
+                      if (!q.height) continue; t = Math.min(t, q.top); b = Math.max(b, q.bottom); l = Math.min(l, q.left); r = Math.max(r, q.right); }}
+                    return [t, b, l, r]; }}""")
+                ok = box[0] >= hdr - 2 and box[1] <= h + 2 and box[2] >= -2 and box[3] <= w + 2
+                check(ok, f"reveal {pin} @{w}x{h} at {int(f * 100)}%: fits below the header {[round(v) for v in box]}")
+        ctx.close()
+
+    # 8. Home reveals with reduced motion: the final state is shown, nothing stuck invisible
+    ctx = browser.new_context(viewport={"width": 1280, "height": 860}, reduced_motion="reduce")
+    route_fonts(ctx)
+    page = ctx.new_page()
+    page.goto(BASE + "/", wait_until="load")
+    hidden = page.evaluate("""() => ['.n-n1', '.n-n2', '.n-l3', '.m-h2', '.m-side', '.i-route', '.i-c6', '.t-x3', '.t-L4']
+        .filter(s => { const e = document.querySelector(s); return !e || parseFloat(getComputedStyle(e).opacity) < 1; })""")
+    check(not hidden, f"reduced motion: reveal end states visible {hidden}")
+    # the tracker's wires plug into its case (a squashed wire drawing leaves them floating)
+    for w, h in [(1280, 860), (390, 844)]:
+        page.set_viewport_size({"width": w, "height": h})
+        page.evaluate("""() => { const r = document.querySelector('.t-wrap').getBoundingClientRect();
+            scrollTo({top: r.top + scrollY + (r.height - innerHeight) * 0.95, behavior: 'instant'}); }""")
+        page.wait_for_timeout(150)
+        joined = page.evaluate("""() => { const f = document.querySelector('.t-L0 .t-face').getBoundingClientRect();
+            const c = document.querySelector('.t-L0 .t-face svg + svg rect').getBoundingClientRect();
+            return c.right > f.left && c.left < f.right && c.bottom > f.top && c.top < f.bottom; }""")
+        check(joined, f"tracker @{w}: wires plug into the case")
+    ctx.close()
     browser.close()
 
 print(f"\n{passes} passed, {len(fails)} failed")

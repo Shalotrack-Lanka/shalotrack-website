@@ -23,7 +23,7 @@ Clean URLs work because `wrangler.jsonc` uses `html_handling: auto-trailing-slas
 ## Structure
 
     CSS/site.css     the only stylesheet (design tokens, components, motion, responsive)
-    JS/site.js       the only script (menu, phone story, live headline, laptop scaling, WhatsApp forms)
+    JS/site.js       the only script (menu, phone story, live headline, WhatsApp forms)
     IMG/             logos and icons
     _headers         security headers (CSP, HSTS, frame-ancestors) and caching
     .assetsignore    files that must never be published (tests, *.md, config)
@@ -40,9 +40,13 @@ cached for a year).
 - Status colours are data: moving green, idling blue, parked navy, offline amber, alert red.
 - Type: Archivo (display, condensed), Inter (text), JetBrains Mono (labels).
 - Motion uses one easing curve, `cubic-bezier(.16,1,.3,1)`. Scroll-driven effects
-  (phone tilt-up, fan, laptop lid, flip, text light-up) run only where the browser
+  (phone tilt-up, fan, flip, text light-up, and the four pinned home reveals: 2 a.m. alert,
+  phone becomes laptop, island route, inside the tracker) run only where the browser
   supports `animation-timeline` and are switched off for `prefers-reduced-motion`.
-  Everywhere else the page is complete, just static.
+  Everywhere else the page is complete, just static: each reveal shows its last frame.
+- The home reveals pin below the sticky header (`--hdr`, 113px desktop / 107px phones) and
+  scale to the screen height. `tests/site_test.py` checks every reveal fits at six screen
+  sizes; rerun it after changing the header height or a reveal.
 
 ## Forms
 
