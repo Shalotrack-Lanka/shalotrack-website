@@ -365,7 +365,7 @@ main { overflow-x: clip; } /* reveals tilt and rotate; never let them widen the 
 .steps3 .navy b { color: #fff; }
 .steps3 p:last-child { margin-top: 8px; color: var(--t2); }
 .steps3 .navy p:last-child { color: var(--on-navy); }
-.vtypes { background: var(--navy); padding: 64px 0; }
+.vtypes { background: var(--navy-950); padding: 72px 0; border-bottom: 1px solid rgba(255, 255, 255, .06); }
 .vtypes .wrap { display: flex; flex-wrap: wrap; gap: 8px 40px; font-family: var(--f-display); font-stretch: 70%; font-weight: 900; text-transform: uppercase; font-size: clamp(36px, 5vw, 72px); line-height: 1.05; }
 .vtypes span { color: #fff; }
 .vtypes .o { color: transparent; -webkit-text-stroke: 1.5px var(--on-navy-3); }
