@@ -163,14 +163,17 @@ with sync_playwright() as p:
     ctx.close()
 
     # 7. Home reveals: every pinned scene fits between the header and the bottom of the screen
-    PINS = [("n-wrap", "n-pin"), ("m-wrap", "m-pin"), ("i-wrap", "i-pin"), ("t-wrap", "t-pin")]
-    for w, h in [(1440, 900), (1280, 860), (1024, 768), (390, 844), (375, 667), (320, 640)]:
+    PINS = {"/": [("n-wrap", "n-pin"), ("m-wrap", "m-pin"), ("i-wrap", "i-pin"), ("t-wrap", "t-pin")],
+            "/features": [("f1-wrap", "f1-pin"), ("f2-wrap", "f2-pin")], "/solutions": [("s1-wrap", "s1-pin")],
+            "/pricing": [("p1-wrap", "p1-pin")], "/security": [("x1-wrap", "x1-pin"), ("x2-wrap", "x2-pin")],
+            "/partners": [("pa-wrap", "pa-pin")], "/about": [("a3-wrap", "a3-pin")]}
+    for (w, h), (path, pins) in [(size, item) for size in [(1440, 900), (1280, 860), (1024, 768), (390, 844), (375, 667), (320, 640)] for item in PINS.items()]:
         ctx = browser.new_context(viewport={"width": w, "height": h})
         route_fonts(ctx)
         page = ctx.new_page()
-        page.goto(BASE + "/", wait_until="load")
+        page.goto(BASE + path, wait_until="load")
         hdr = page.evaluate("document.querySelector('.site-header').getBoundingClientRect().bottom")
-        for wrap, pin in PINS:
+        for wrap, pin in pins:
             for f in (0.1, 0.5, 0.95):
                 page.evaluate(f"""() => {{ const r = document.querySelector('.{wrap}').getBoundingClientRect();
                     scrollTo({{top: r.top + scrollY + (r.height - innerHeight) * {f}, behavior: 'instant'}}); }}""")
@@ -180,7 +183,7 @@ with sync_playwright() as p:
                       if (!q.height) continue; t = Math.min(t, q.top); b = Math.max(b, q.bottom); l = Math.min(l, q.left); r = Math.max(r, q.right); }}
                     return [t, b, l, r]; }}""")
                 ok = box[0] >= hdr - 2 and box[1] <= h + 2 and box[2] >= -2 and box[3] <= w + 2
-                check(ok, f"reveal {pin} @{w}x{h} at {int(f * 100)}%: fits below the header {[round(v) for v in box]}")
+                check(ok, f"reveal {path} {pin} @{w}x{h} at {int(f * 100)}%: fits below the header {[round(v) for v in box]}")
         ctx.close()
 
     # 8. Home reveals with reduced motion: the final state is shown, nothing stuck invisible
@@ -191,7 +194,33 @@ with sync_playwright() as p:
     hidden = page.evaluate("""() => ['.n-n1', '.n-n2', '.n-l3', '.m-h2', '.m-side', '.i-route', '.i-c6', '.t-x3', '.t-L4']
         .filter(s => { const e = document.querySelector(s); return !e || parseFloat(getComputedStyle(e).opacity) < 1; })""")
     check(not hidden, f"reduced motion: reveal end states visible {hidden}")
+    END = {"/features": ['.f1-scr.s0', '.f2-names > div.k4', '.f3-caps > div'], "/solutions": ['.s1-caps > p.c2', '.s1-m.m39'],
+           "/pricing": ['.p1-it.i7'], "/security": ['.x1-body', '.x1-shackle', '.x2-sh'], "/partners": ['.pa-card.c2'],
+           "/about": ['.a2-v.v2', '.a1-card.c4', '.a3-m.m4', '.a3-thx', '.a3-p.new']}
+    for path, sels in END.items():
+        page.goto(BASE + path, wait_until="load")
+        bad = page.evaluate("(sels) => sels.filter(s => { const e = document.querySelector(s); return !e || parseFloat(getComputedStyle(e).opacity) < 1; })", sels)
+        check(not bad, f"reduced motion {path}: end states visible {bad}")
+    page.goto(BASE + "/pricing", wait_until="load")
+    check(page.evaluate("getComputedStyle(document.querySelector('.p1-num')).getPropertyValue('--p1n').trim()") == "8", "reduced motion: pricing counter shows 8")
+    page.goto(BASE + "/about", wait_until="load")
+    check(page.evaluate("getComputedStyle(document.querySelector('.a3-num')).getPropertyValue('--a3n').trim()") == "6", "reduced motion: team counter shows 6")
+    check(page.evaluate("document.body.innerText.includes('Nethmi Wijekoon')"), "about: Nethmi Wijekoon credited")
+    ctx.close()
+
+    # 9. Features chips jump to the right screen of the eight-screen phone
+    ctx = browser.new_context(viewport={"width": 1280, "height": 860})
+    route_fonts(ctx)
+    page = ctx.new_page()
+    for k, anchor in enumerate(["live", "alerts", "history", "places", "sharing", "reports", "sos", "renewals"]):
+        page.goto(BASE + "/features#" + anchor, wait_until="load")
+        page.wait_for_timeout(1500)  # let the smooth scroll to the anchor finish
+        shown = page.evaluate("""() => { const p = document.querySelector('.f1-stage').getBoundingClientRect();
+            return [...document.querySelectorAll('.f1-scr')].map(e => Math.abs(e.getBoundingClientRect().top - p.top) < 40); }""")
+        top_shown = max(i for i, v in enumerate(shown) if v)
+        check(top_shown == k, f"features #{anchor}: phone shows screen {k + 1} (got {top_shown + 1})")
     # the tracker's wires plug into its case (a squashed wire drawing leaves them floating)
+    page.goto(BASE + "/", wait_until="load")
     for w, h in [(1280, 860), (390, 844)]:
         page.set_viewport_size({"width": w, "height": h})
         page.evaluate("""() => { const r = document.querySelector('.t-wrap').getBoundingClientRect();
