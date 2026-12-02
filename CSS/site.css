@@ -852,15 +852,11 @@ main { overflow-x: clip; } /* reveals tilt and rotate; never let them widen the 
 .s1-wrap{position:relative;height:3000px;view-timeline-name:--s1}
 .s1-pin{position:sticky;top:0;height:880px;max-width:1360px;margin:0 auto;padding:0 40px;box-sizing:border-box;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 32px;align-items:center}
 
-@property --s1n{syntax:'<integer>';inherits:false;initial-value:40}
 .s1-text{grid-column:1 / span 5}
 .s1-stage{grid-column:6 / span 7;display:flex;justify-content:center}
-.s1-num{--s1n:40;counter-reset:s1n var(--s1n)}
-.s1-num::before{content:counter(s1n)}
 .s1-caps{display:grid}.s1-caps > p{grid-area:1 / 1;opacity:0}.s1-caps > p.c2{opacity:1}
 .s1-m{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:#FFFFFF;border:5px solid;box-sizing:border-box}
 @supports (animation-timeline: view()){@media (prefers-reduced-motion:no-preference){
-.s1-num{animation:s1num linear both;animation-timeline:--s1;animation-range:contain 0% contain 100%}@keyframes s1num{0%,10%{--s1n:1}40%,50%{--s1n:12}85%,100%{--s1n:40}}
 .s1-caps > p.c0{animation:s1c0 linear both;animation-timeline:--s1;animation-range:contain 0% contain 100%}@keyframes s1c0{0%,44.00%{opacity:1}46.00%,100%{opacity:0}}
 .s1-caps > p.c1{animation:s1c1 linear both;animation-timeline:--s1;animation-range:contain 0% contain 100%}@keyframes s1c1{0%,44.00%{opacity:0}46.00%,84.00%{opacity:1}86.00%,100%{opacity:0}}
 .s1-caps > p.c2{animation:s1c2 linear both;animation-timeline:--s1;animation-range:contain 0% contain 100%}@keyframes s1c2{0%,84.00%{opacity:0}86.00%,100%{opacity:1}}
@@ -923,41 +919,38 @@ main { overflow-x: clip; } /* reveals tilt and rotate; never let them widen the 
 .p1-wrap{position:relative;height:2600px;view-timeline-name:--p1}
 .p1-pin{position:sticky;top:0;height:880px;max-width:1360px;margin:0 auto;padding:0 40px;box-sizing:border-box;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 32px;align-items:center}
 
-@property --p1n{syntax:'<integer>';inherits:false;initial-value:8}
 .p1-left{grid-column:1 / span 5}
 .p1-list{grid-column:7 / span 6;list-style:none;margin:0;padding:0}
 .p1-it{display:flex;align-items:center;gap:16px;padding:14px 0;border-top:1px solid #E4E7EC;font-size:21px;font-weight:600;color:#0F1E36}
 .p1-tick{width:34px;height:34px;flex-shrink:0;border-radius:50%;background:#FA6908;display:flex;align-items:center;justify-content:center}
 .p1-tick svg{width:18px;height:18px}
-.p1-num{--p1n:8;counter-reset:p1n var(--p1n)}.p1-num::before{content:counter(p1n)}
 .p1-ring{stroke-dasharray:1;stroke-dashoffset:0}
 @supports (animation-timeline: view()){@media (prefers-reduced-motion:no-preference){
-.p1-num{animation:p1num linear both;animation-timeline:--p1;animation-range:contain 0% contain 100%}@keyframes p1num{0%,8%{--p1n:0}88%,100%{--p1n:8}}
 .p1-ring{animation:p1ring linear both;animation-timeline:--p1;animation-range:contain 0% contain 100%}@keyframes p1ring{0%,8%{stroke-dashoffset:1}88%,100%{stroke-dashoffset:0}}
 .p1-it.i0{animation:p1i0 linear both;animation-timeline:--p1;animation-range:contain 0% contain 100%}@keyframes p1i0{0%,14%{color:#B8C2D3}18%,100%{color:#0F1E36}}
 .p1-it.i0 .p1-tick{animation:p1t0 linear both;animation-timeline:--p1;animation-range:contain 0% contain 100%}@keyframes p1t0{0%,14%{background:#E4E7EC;transform:scale(.8)}17%{background:#FA6908;transform:scale(1.15)}18%,100%{background:#FA6908;transform:none}}
-.p1-it.i0 path{animation:p1c0 linear both;animation-timeline:--p1;animation-range:contain 0% contain 100%}@keyframes p1c0{0%,15%{stroke-dashoffset:1}18%,100%{stroke-dashoffset:0}}
+.p1-it.i0 path{animation:p1c0 linear both;animation-timeline:--p1;animation-range:contain 0% contain 100%}@keyframes p1c0{0%,15%{stroke-dashoffset:1;opacity:0}15.5%{opacity:1}18%,100%{stroke-dashoffset:0;opacity:1}}
 .p1-it.i1{animation:p1i1 linear both;animation-timeline:--p1;animation-range:contain 0% contain 100%}@keyframes p1i1{0%,24%{color:#B8C2D3}28%,100%{color:#0F1E36}}
 .p1-it.i1 .p1-tick{animation:p1t1 linear both;animation-timeline:--p1;animation-range:contain 0% contain 100%}@keyframes p1t1{0%,24%{background:#E4E7EC;transform:scale(.8)}27%{background:#FA6908;transform:scale(1.15)}28%,100%{background:#FA6908;transform:none}}
-.p1-it.i1 path{animation:p1c1 linear both;animation-timeline:--p1;animation-range:contain 0% contain 100%}@keyframes p1c1{0%,25%{stroke-dashoffset:1}28%,100%{stroke-dashoffset:0}}
+.p1-it.i1 path{animation:p1c1 linear both;animation-timeline:--p1;animation-range:contain 0% contain 100%}@keyframes p1c1{0%,25%{stroke-dashoffset:1;opacity:0}25.5%{opacity:1}28%,100%{stroke-dashoffset:0;opacity:1}}
 .p1-it.i2{animation:p1i2 linear both;animation-timeline:--p1;animation-range:contain 0% contain 100%}@keyframes p1i2{0%,34%{color:#B8C2D3}38%,100%{color:#0F1E36}}
 .p1-it.i2 .p1-tick{animation:p1t2 linear both;animation-timeline:--p1;animation-range:contain 0% contain 100%}@keyframes p1t2{0%,34%{background:#E4E7EC;transform:scale(.8)}37%{background:#FA6908;transform:scale(1.15)}38%,100%{background:#FA6908;transform:none}}
-.p1-it.i2 path{animation:p1c2 linear both;animation-timeline:--p1;animation-range:contain 0% contain 100%}@keyframes p1c2{0%,35%{stroke-dashoffset:1}38%,100%{stroke-dashoffset:0}}
+.p1-it.i2 path{animation:p1c2 linear both;animation-timeline:--p1;animation-range:contain 0% contain 100%}@keyframes p1c2{0%,35%{stroke-dashoffset:1;opacity:0}35.5%{opacity:1}38%,100%{stroke-dashoffset:0;opacity:1}}
 .p1-it.i3{animation:p1i3 linear both;animation-timeline:--p1;animation-range:contain 0% contain 100%}@keyframes p1i3{0%,44%{color:#B8C2D3}48%,100%{color:#0F1E36}}
 .p1-it.i3 .p1-tick{animation:p1t3 linear both;animation-timeline:--p1;animation-range:contain 0% contain 100%}@keyframes p1t3{0%,44%{background:#E4E7EC;transform:scale(.8)}47%{background:#FA6908;transform:scale(1.15)}48%,100%{background:#FA6908;transform:none}}
-.p1-it.i3 path{animation:p1c3 linear both;animation-timeline:--p1;animation-range:contain 0% contain 100%}@keyframes p1c3{0%,45%{stroke-dashoffset:1}48%,100%{stroke-dashoffset:0}}
+.p1-it.i3 path{animation:p1c3 linear both;animation-timeline:--p1;animation-range:contain 0% contain 100%}@keyframes p1c3{0%,45%{stroke-dashoffset:1;opacity:0}45.5%{opacity:1}48%,100%{stroke-dashoffset:0;opacity:1}}
 .p1-it.i4{animation:p1i4 linear both;animation-timeline:--p1;animation-range:contain 0% contain 100%}@keyframes p1i4{0%,54%{color:#B8C2D3}58%,100%{color:#0F1E36}}
 .p1-it.i4 .p1-tick{animation:p1t4 linear both;animation-timeline:--p1;animation-range:contain 0% contain 100%}@keyframes p1t4{0%,54%{background:#E4E7EC;transform:scale(.8)}57%{background:#FA6908;transform:scale(1.15)}58%,100%{background:#FA6908;transform:none}}
-.p1-it.i4 path{animation:p1c4 linear both;animation-timeline:--p1;animation-range:contain 0% contain 100%}@keyframes p1c4{0%,55%{stroke-dashoffset:1}58%,100%{stroke-dashoffset:0}}
+.p1-it.i4 path{animation:p1c4 linear both;animation-timeline:--p1;animation-range:contain 0% contain 100%}@keyframes p1c4{0%,55%{stroke-dashoffset:1;opacity:0}55.5%{opacity:1}58%,100%{stroke-dashoffset:0;opacity:1}}
 .p1-it.i5{animation:p1i5 linear both;animation-timeline:--p1;animation-range:contain 0% contain 100%}@keyframes p1i5{0%,64%{color:#B8C2D3}68%,100%{color:#0F1E36}}
 .p1-it.i5 .p1-tick{animation:p1t5 linear both;animation-timeline:--p1;animation-range:contain 0% contain 100%}@keyframes p1t5{0%,64%{background:#E4E7EC;transform:scale(.8)}67%{background:#FA6908;transform:scale(1.15)}68%,100%{background:#FA6908;transform:none}}
-.p1-it.i5 path{animation:p1c5 linear both;animation-timeline:--p1;animation-range:contain 0% contain 100%}@keyframes p1c5{0%,65%{stroke-dashoffset:1}68%,100%{stroke-dashoffset:0}}
+.p1-it.i5 path{animation:p1c5 linear both;animation-timeline:--p1;animation-range:contain 0% contain 100%}@keyframes p1c5{0%,65%{stroke-dashoffset:1;opacity:0}65.5%{opacity:1}68%,100%{stroke-dashoffset:0;opacity:1}}
 .p1-it.i6{animation:p1i6 linear both;animation-timeline:--p1;animation-range:contain 0% contain 100%}@keyframes p1i6{0%,74%{color:#B8C2D3}78%,100%{color:#0F1E36}}
 .p1-it.i6 .p1-tick{animation:p1t6 linear both;animation-timeline:--p1;animation-range:contain 0% contain 100%}@keyframes p1t6{0%,74%{background:#E4E7EC;transform:scale(.8)}77%{background:#FA6908;transform:scale(1.15)}78%,100%{background:#FA6908;transform:none}}
-.p1-it.i6 path{animation:p1c6 linear both;animation-timeline:--p1;animation-range:contain 0% contain 100%}@keyframes p1c6{0%,75%{stroke-dashoffset:1}78%,100%{stroke-dashoffset:0}}
+.p1-it.i6 path{animation:p1c6 linear both;animation-timeline:--p1;animation-range:contain 0% contain 100%}@keyframes p1c6{0%,75%{stroke-dashoffset:1;opacity:0}75.5%{opacity:1}78%,100%{stroke-dashoffset:0;opacity:1}}
 .p1-it.i7{animation:p1i7 linear both;animation-timeline:--p1;animation-range:contain 0% contain 100%}@keyframes p1i7{0%,84%{color:#B8C2D3}88%,100%{color:#0F1E36}}
 .p1-it.i7 .p1-tick{animation:p1t7 linear both;animation-timeline:--p1;animation-range:contain 0% contain 100%}@keyframes p1t7{0%,84%{background:#E4E7EC;transform:scale(.8)}87%{background:#FA6908;transform:scale(1.15)}88%,100%{background:#FA6908;transform:none}}
-.p1-it.i7 path{animation:p1c7 linear both;animation-timeline:--p1;animation-range:contain 0% contain 100%}@keyframes p1c7{0%,85%{stroke-dashoffset:1}88%,100%{stroke-dashoffset:0}}
+.p1-it.i7 path{animation:p1c7 linear both;animation-timeline:--p1;animation-range:contain 0% contain 100%}@keyframes p1c7{0%,85%{stroke-dashoffset:1;opacity:0}85.5%{opacity:1}88%,100%{stroke-dashoffset:0;opacity:1}}
 }}
 /* x1 */
 .x1-wrap{position:relative;height:2600px;view-timeline-name:--x1}
@@ -1061,7 +1054,6 @@ main { overflow-x: clip; } /* reveals tilt and rotate; never let them widen the 
 .a3-wrap{position:relative;height:3600px;view-timeline-name:--a3}
 .a3-pin{position:sticky;top:0;height:880px;max-width:1360px;margin:0 auto;padding:0 40px;box-sizing:border-box;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 32px;align-items:center}
 
-@property --a3n{syntax:'<integer>';inherits:false;initial-value:6}
 .a3-rail{grid-column:1 / span 7;position:relative;padding-left:44px}
 .a3-line{position:absolute;left:10px;top:8px;bottom:8px;width:3px;border-radius:2px;background:#E4E7EC}
 .a3-fill{position:absolute;left:0;top:0;width:3px;height:100%;border-radius:2px;background:#FA6908;transform-origin:top}
@@ -1072,7 +1064,6 @@ main { overflow-x: clip; } /* reveals tilt and rotate; never let them widen the 
 .a3-m p{margin:0;font-size:15px;line-height:1.5;color:#475467;max-width:560px}
 .a3-m.ph .when{background:#FFF4E5;border-radius:4px;padding:1px 5px}
 .a3-team{grid-column:9 / span 4;padding:30px;border-radius:26px;background:#FFFFFF;box-shadow:0 0 0 1px #E4E7EC,0 30px 60px -36px rgba(2,31,74,.35)}
-.a3-num{--a3n:6;counter-reset:a3n var(--a3n)}.a3-num::before{content:counter(a3n)}
 .a3-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 10px;margin-top:22px}
 .a3-p{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:12px;color:#475467}
 .a3-av{width:54px;height:54px;border-radius:50%;background:#021F4A;color:#FFFFFF;font-family:Archivo,sans-serif;font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center}
@@ -1094,7 +1085,6 @@ main { overflow-x: clip; } /* reveals tilt and rotate; never let them widen the 
 .a3-m.m3::before{animation:a3d3 linear both;animation-timeline:--a3;animation-range:contain 0% contain 100%}@keyframes a3d3{0%,59%{background:#FFFFFF;border-color:#C7D2E4}61%,100%{background:#FA6908;border-color:#FA6908}}
 .a3-m.m4{animation:a3m4 linear both;animation-timeline:--a3;animation-range:contain 0% contain 100%}@keyframes a3m4{0%,77%{opacity:.25}82%,100%{opacity:1}}
 .a3-m.m4::before{animation:a3d4 linear both;animation-timeline:--a3;animation-range:contain 0% contain 100%}@keyframes a3d4{0%,79%{background:#FFFFFF;border-color:#C7D2E4}81%,100%{background:#FA6908;border-color:#FA6908}}
-.a3-num{animation:a3n linear both;animation-timeline:--a3;animation-range:contain 0% contain 100%}@keyframes a3n{0%,64%{--a3n:5}72%,100%{--a3n:6}}
 .a3-p.gone{display:flex}
 .a3-p.gone{animation:a3g linear both;animation-timeline:--a3;animation-range:contain 0% contain 100%}@keyframes a3g{0%,64%{opacity:1;transform:none}69%,100%{opacity:0;transform:scale(.4);visibility:hidden}}
 .a3-thx{animation:a3x linear both;animation-timeline:--a3;animation-range:contain 0% contain 100%}@keyframes a3x{0%,67%{opacity:0;transform:translateY(16px)}73%,100%{opacity:1;transform:none}}
@@ -1145,7 +1135,7 @@ main { overflow-x: clip; } /* reveals tilt and rotate; never let them widen the 
   .f3-caps h2 { font-size: 40px !important; }
   /* solutions */
   .s1-text h1 { font-size: 44px !important; margin-bottom: 10px !important; }
-  .s1-num { font-size: 64px !important; min-width: 80px !important; }
+  .s1-num { font-size: 64px !important; min-width: 68px !important; }
   .s1-text > div[style*="baseline"] { margin-bottom: 8px !important; }
   .s1-caps p { font-size: 15px !important; }
   .s1-lede { font-size: 15px; margin-bottom: 10px; }

@@ -202,10 +202,28 @@ with sync_playwright() as p:
         bad = page.evaluate("(sels) => sels.filter(s => { const e = document.querySelector(s); return !e || parseFloat(getComputedStyle(e).opacity) < 1; })", sels)
         check(not bad, f"reduced motion {path}: end states visible {bad}")
     page.goto(BASE + "/pricing", wait_until="load")
-    check(page.evaluate("getComputedStyle(document.querySelector('.p1-num')).getPropertyValue('--p1n').trim()") == "8", "reduced motion: pricing counter shows 8")
+    check(page.evaluate("document.querySelector('.p1-num').textContent.trim()") == "8", "reduced motion: pricing counter shows 8")
     page.goto(BASE + "/about", wait_until="load")
-    check(page.evaluate("getComputedStyle(document.querySelector('.a3-num')).getPropertyValue('--a3n').trim()") == "6", "reduced motion: team counter shows 6")
+    check(page.evaluate("document.querySelector('.a3-num').textContent.trim()") == "6", "reduced motion: team counter shows 6")
     check(page.evaluate("document.body.innerText.includes('Nethmi Wijekoon')"), "about: Nethmi Wijekoon credited")
+    page.goto(BASE + "/solutions", wait_until="load")
+    check(page.evaluate("document.querySelector('.s1-num').textContent.trim()") == "40", "reduced motion: solutions counter shows 40")
+    ctx.close()
+
+    # 9a. Scroll-linked numbers follow the scroll (set by site.js, so they also work in Safari)
+    ctx = browser.new_context(viewport={"width": 1280, "height": 860})
+    route_fonts(ctx)
+    page = ctx.new_page()
+    for path, wrap, num, cases in [("/solutions", ".s1-wrap", ".s1-num", [(0.02, "1"), (0.45, "12"), (0.95, "40")]),
+                                   ("/pricing", ".p1-wrap", ".p1-num", [(0.02, "0"), (0.48, "4"), (0.95, "8")]),
+                                   ("/about", ".a3-wrap", ".a3-num", [(0.3, "5"), (0.9, "6")])]:
+        page.goto(BASE + path, wait_until="load")
+        for f, want in cases:
+            page.evaluate(f"""() => {{ const r = document.querySelector('{wrap}').getBoundingClientRect();
+                scrollTo({{top: r.top + scrollY + (r.height - innerHeight) * {f}, behavior: 'instant'}}); }}""")
+            page.wait_for_timeout(150)
+            got = page.evaluate(f"document.querySelector('{num}').textContent.trim()")
+            check(got == want, f"{path} number at {int(f * 100)}% scroll is {want} (got {got})")
     ctx.close()
 
     # 9. Features chips jump to the right screen of the eight-screen phone
