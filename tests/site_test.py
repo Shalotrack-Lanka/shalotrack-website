@@ -37,6 +37,17 @@ def route_fonts(ctx):
     ctx.route("https://fonts.gstatic.com/**", lambda r: r.abort())
 
 
+# 0. Security policy: no inline styles anywhere, and the live policy doesn't allow them
+import glob, os, re as _re
+_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+for _f in sorted(glob.glob(os.path.join(_ROOT, "*.html"))):
+    _src = open(_f, encoding="utf-8").read()
+    _n = len(_re.findall(r"\sstyle\s*=", _src)) + len(_re.findall(r"<style\b", _src))
+    check(_n == 0, f"{os.path.basename(_f)}: no inline styles ({_n} found)")
+_csp = _re.search(r"Content-Security-Policy:\s*(.+)", open(os.path.join(_ROOT, "_headers")).read()).group(1)
+_style_src = _re.search(r"style-src([^;]*)", _csp).group(1)
+check("'unsafe-inline'" not in _style_src and "'self'" in _style_src, f"_headers: style-src is self only ({_style_src.strip()})")
+
 with sync_playwright() as p:
     browser = p.chromium.launch()
 

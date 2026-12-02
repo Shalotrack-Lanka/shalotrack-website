@@ -48,6 +48,17 @@ cached for a year).
   scale to the screen height. `tests/site_test.py` checks every reveal fits at six screen
   sizes; rerun it after changing the header height or a reveal.
 
+## No inline styles (security policy)
+
+The site's Content-Security-Policy (`_headers`) only allows styles from `CSS/site.css`:
+`style="..."` attributes and `<style>` blocks are blocked by the browser. Style everything
+with classes in `site.css`.
+
+- The `u-xxxxxx` classes at the end of `site.css` (between the "Generated at build time"
+  markers) are produced from the page markup on each build. Don't edit that block by hand.
+- `tests/serve.py` sends the same policy, and `tests/site_test.py` fails on any inline style
+  or policy violation, so run the tests before deploying.
+
 ## Formatting
 
 HTML is formatted with VS Code's built-in HTML formatter using the settings in
