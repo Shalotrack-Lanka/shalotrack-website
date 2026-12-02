@@ -121,6 +121,48 @@
     });
   });
 
+  /* ── Scroll-linked numbers: Solutions 1 → 40, Pricing 0 → 8, About 5 → 6 ──
+     Safari does not update CSS counters driven by animated custom properties, so the
+     numbers are written here. The HTML already holds the final value: without
+     scroll-driven animation support, or with reduced motion, nothing changes. */
+  var canAnimate = window.CSS && CSS.supports && CSS.supports("animation-timeline: view()") &&
+    !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+  if (canAnimate) {
+    // [scroll progress %, value] pairs; must match the pinned scene's CSS timing
+    var counters = [
+      { num: ".s1-num", wrap: ".s1-wrap", stops: [[0, 1], [10, 1], [40, 12], [50, 12], [85, 40], [100, 40]] },
+      { num: ".p1-num", wrap: ".p1-wrap", stops: [[0, 0], [8, 0], [88, 8], [100, 8]] },
+      { num: ".a3-num", wrap: ".a3-wrap", stops: [[0, 5], [64, 5], [72, 6], [100, 6]] }
+    ].map(function (c) {
+      return { num: document.querySelector(c.num), wrap: document.querySelector(c.wrap), stops: c.stops, last: null };
+    }).filter(function (c) { return c.num && c.wrap; });
+    var valueAt = function (stops, p) {
+      for (var i = 1; i < stops.length; i++) {
+        if (p <= stops[i][0]) {
+          var a = stops[i - 1], b = stops[i], t = b[0] === a[0] ? 1 : (p - a[0]) / (b[0] - a[0]);
+          return Math.round(a[1] + (b[1] - a[1]) * t);
+        }
+      }
+      return stops[stops.length - 1][1];
+    };
+    var queued = false;
+    var updateCounters = function () {
+      queued = false;
+      counters.forEach(function (c) {
+        var r = c.wrap.getBoundingClientRect(), range = r.height - window.innerHeight;
+        var p = range > 0 ? Math.min(100, Math.max(0, -r.top / range * 100)) : 100;
+        var v = valueAt(c.stops, p);
+        if (v !== c.last) { c.num.textContent = String(v); c.last = v; }
+      });
+    };
+    if (counters.length) {
+      var queue = function () { if (!queued) { queued = true; requestAnimationFrame(updateCounters); } };
+      window.addEventListener("scroll", queue, { passive: true });
+      window.addEventListener("resize", queue);
+      updateCounters();
+    }
+  }
+
   /* ── Footer year ──────────────────────────────────────────────── */
   Array.prototype.forEach.call(document.querySelectorAll("[data-year]"), function (el) {
     el.textContent = String(new Date().getFullYear());
