@@ -1,9 +1,15 @@
 #!/usr/bin/env python3
-"""Local server that behaves like production for clean URLs: /pricing -> pricing.html, unknown -> 404.html."""
-import http.server, os, sys
+"""Local server that behaves like production for clean URLs: /pricing -> pricing.html, unknown -> 404.html.
+
+It also sends the Content-Security-Policy from _headers, so the tests fail (as console errors) on anything
+the live policy would block, such as an inline style. upgrade-insecure-requests is left out: it only means
+something on https and would break this plain-http server."""
+import http.server, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 5500
+_m = re.search(r"^\s*Content-Security-Policy:\s*(.+)$", open(os.path.join(ROOT, "_headers")).read(), re.M)
+CSP = "; ".join(d.strip() for d in _m.group(1).split(";") if d.strip() and d.strip() != "upgrade-insecure-requests") if _m else None
 
 
 class H(http.server.SimpleHTTPRequestHandler):
@@ -26,6 +32,11 @@ class H(http.server.SimpleHTTPRequestHandler):
             import io
             return io.BytesIO(body)
         return super().send_head()
+
+    def end_headers(self):
+        if CSP:
+            self.send_header("Content-Security-Policy", CSP)
+        super().end_headers()
 
     def log_message(self, *a):
         pass
