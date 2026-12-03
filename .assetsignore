@@ -8,3 +8,6 @@ tests
 *.md
 wrangler.jsonc
 .vscode
+worker
+package.json
+package-lock.json

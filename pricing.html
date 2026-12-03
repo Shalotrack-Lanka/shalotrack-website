@@ -24,8 +24,8 @@
   <link rel="apple-touch-icon" href="IMG/apple-touch-icon.png">
   <link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="CSS/site.css?v=12">
-  <script src="JS/site.js?v=12" defer></script>
+  <link rel="stylesheet" href="CSS/site.css?v=13">
+  <script src="JS/site.js?v=13" defer></script>
 </head>
 
 <body>
@@ -92,12 +92,14 @@
       </div>
       <p class="mono eyebrow">Step 2 · choose how long · service plan, renew any time</p>
       <div class="rows">
-        <a href="contact.html"><span class="n">1 year</span><span class="note">Renew from the app</span><span
-            class="p">LKR 2,999</span><span class="arr" aria-hidden="true">→</span></a>
-        <a href="contact.html"><span class="n">2 years</span><span class="note">≈ LKR 2,750 a year · save LKR
-            499</span><span class="p">LKR 5,499</span><span class="arr" aria-hidden="true">→</span></a>
-        <a href="contact.html"><span class="n">3 years</span><span class="note">≈ LKR 2,666 a year · save LKR
-            998</span><span class="p">LKR 7,999</span><span class="arr" aria-hidden="true">→</span></a>
+        <a href="contact.html"><span class="n">1 year</span><span class="note">Renew from the app</span><span class="p"
+            data-plan="OneYear">LKR 2,999</span><span class="arr" aria-hidden="true">→</span></a>
+        <a href="contact.html"><span class="n">2 years</span><span class="note" data-plan-note="TwoYears" data-save>≈
+            LKR 2,750 a year · save LKR 499</span><span class="p" data-plan="TwoYears">LKR 5,499</span><span class="arr"
+            aria-hidden="true">→</span></a>
+        <a href="contact.html"><span class="n">3 years</span><span class="note" data-plan-note="ThreeYears" data-save>≈
+            LKR 2,666 a year · save LKR 998</span><span class="p" data-plan="ThreeYears">LKR 7,999</span><span
+            class="arr" aria-hidden="true">→</span></a>
         <a href="contact.html"><span class="n">10+ vehicles</span><span class="note">Fleet pricing</span><span
             class="p">Talk to us</span><span class="arr" aria-hidden="true">→</span></a>
       </div>
@@ -170,7 +172,21 @@
         </details>
         <details>
           <summary>What happens when my plan ends?</summary>
-          <p class="body">You get a reminder before it ends and can renew from the app.</p>
+          <p class="body">Live tracking pauses until you renew; your trip history and alerts stay. Renew any time from
+            the app or the Fleet portal.</p>
+        </details>
+        <details>
+          <summary>Is VAT added?</summary>
+          <p class="body">No. ShaloTrack is not registered for VAT, so the price shown is the full price.</p>
+        </details>
+        <details>
+          <summary>Do plans renew automatically?</summary>
+          <p class="body">No. You choose when to renew, and we never charge you without your action.</p>
+        </details>
+        <details>
+          <summary>Can I get a refund?</summary>
+          <p class="body">Yes, in full, if you cancel before the tracker is installed. After installation, payments are
+            not refundable. See the <a href="terms.html#refunds">terms</a>.</p>
         </details>
         <details>
           <summary>Can I add more vehicles later?</summary>
@@ -221,7 +237,7 @@
         </nav>
         <nav class="f-col" aria-label="Legal">
           <h2 class="mono">Legal</h2><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a
-            href="warranty-and-support.html">Warranty &amp; support</a>
+            href="warranty-and-support.html">Warranty &amp; support</a><a href="delete-account.html">Delete account</a>
         </nav>
       </div>
       <div class="f-base"><span>© <span data-year>2026</span> SHALOTRACK LANKA (PVT) LTD. All rights

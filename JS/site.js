@@ -163,6 +163,55 @@
     }
   }
 
+  /* ── Live prices ──────────────────────────────────────────────────
+     The HTML holds the current price list, so the page is right without this. When the admin
+     portal changes a price, /api/prices (this site's own Worker, edge-cached) returns the new one
+     and it is written in here. Any failure leaves the built-in prices untouched. */
+  var priceEls = document.querySelectorAll("[data-plan]");
+  if (priceEls.length && window.fetch && location.protocol !== "file:") {
+    var YEARS = { OneYear: 1, TwoYears: 2, ThreeYears: 3 };
+    var lkr = function (n) { return "LKR " + Math.round(n).toLocaleString("en-US"); };
+    var ok = function (n) { return typeof n === "number" && isFinite(n) && n > 0 && n < 1000000; };
+    fetch("/api/prices", { credentials: "omit", headers: { Accept: "application/json" } })
+      .then(function (r) { return r.status === 200 ? r.json() : null; })
+      .then(function (data) {
+        var plans = data && data.plans;
+        if (!plans || typeof plans !== "object") return;
+        Array.prototype.forEach.call(priceEls, function (el) {
+          var p = plans[el.getAttribute("data-plan")];
+          if (p && ok(p.priceLkr)) el.textContent = lkr(p.priceLkr);
+        });
+        var one = plans.OneYear && ok(plans.OneYear.priceLkr) ? plans.OneYear.priceLkr : null;
+        Array.prototype.forEach.call(document.querySelectorAll("[data-plan-note]"), function (el) {
+          var code = el.getAttribute("data-plan-note"), p = plans[code], years = YEARS[code];
+          if (!p || !ok(p.priceLkr) || !years) return;
+          var text = "≈ " + lkr(p.priceLkr / years) + " a year";
+          var save = one ? one * years - p.priceLkr : 0;
+          if (el.hasAttribute("data-save") && save > 0) text += " · save " + lkr(save);
+          el.textContent = text;
+        });
+      })
+      .catch(function () { /* keep the built-in prices */ });
+  }
+
+  /* ── Legal pages: highlight the section being read in "On this page" ── */
+  var tocLinks = document.querySelectorAll(".doc-toc a[href^='#']");
+  if (tocLinks.length && "IntersectionObserver" in window) {
+    var byId = {};
+    Array.prototype.forEach.call(tocLinks, function (a) { byId[a.getAttribute("href").slice(1)] = a; });
+    var current = null;
+    var mark = function (id) {
+      if (current === id || !byId[id]) return;
+      if (current && byId[current]) byId[current].classList.remove("on");
+      byId[id].classList.add("on");
+      current = id;
+    };
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) mark(e.target.id); });
+    }, { rootMargin: "-20% 0px -70% 0px" });
+    Array.prototype.forEach.call(document.querySelectorAll(".doc-sec[id]"), function (s) { spy.observe(s); });
+  }
+
   /* ── Footer year ──────────────────────────────────────────────── */
   Array.prototype.forEach.call(document.querySelectorAll("[data-year]"), function (el) {
     el.textContent = String(new Date().getFullYear());
