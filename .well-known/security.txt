@@ -1,0 +1,6 @@
+# ShaloTrack security contact (RFC 9116). Renew "Expires" before it passes, at least once a year.
+Contact: mailto:security@shalotrack.com
+Expires: 2027-11-30T18:30:00.000Z
+Preferred-Languages: en, si
+Canonical: https://shalotrack.com/.well-known/security.txt
+Policy: https://shalotrack.com/security

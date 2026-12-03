@@ -48,6 +48,32 @@ _csp = _re.search(r"Content-Security-Policy:\s*(.+)", open(os.path.join(_ROOT, "
 _style_src = _re.search(r"style-src([^;]*)", _csp).group(1)
 check("'unsafe-inline'" not in _style_src and "'self'" in _style_src, f"_headers: style-src is self only ({_style_src.strip()})")
 
+# 0b. Contact addresses: role inboxes only, each page links the right one, security.txt is valid
+import json as _json, datetime as _dt
+_pages = {os.path.basename(f): open(f, encoding="utf-8").read() for f in glob.glob(os.path.join(_ROOT, "*.html"))}
+for _name, _src in sorted(_pages.items()):
+    _bad = sorted(set(_re.findall(r"[\w.+-]+@shalotrack\.com", _src)) - {"support@shalotrack.com", "sales@shalotrack.com", "security@shalotrack.com", "privacy@shalotrack.com"})
+    check(not _bad, f"{_name}: only role addresses are published {_bad}")
+check("mailto:security@shalotrack.com?subject=Security%20report" in _pages["security.html"], "security: 'Report it' goes to security@")
+check("mailto:privacy@shalotrack.com" in _pages["privacy.html"], "privacy: requests go to privacy@")
+check("mailto:support@shalotrack.com" in _pages["contact.html"] and "mailto:sales@shalotrack.com" in _pages["contact.html"], "contact: support@ and sales@ listed")
+_ld = _json.loads(_re.search(r'<script\s+type="application/ld\+json">(.*?)</script>', _pages["index.html"], _re.S).group(1))
+check(_ld.get("email") == "support@shalotrack.com" and {c.get("email") for c in _ld.get("contactPoint", [])} == {"support@shalotrack.com", "sales@shalotrack.com"},
+      "home: business data lists support@ and sales@")
+_sec = open(os.path.join(_ROOT, ".well-known", "security.txt"), encoding="utf-8").read()
+_exp = _dt.datetime.fromisoformat(_re.search(r"^Expires:\s*(\S+)", _sec, _re.M).group(1).replace("Z", "+00:00"))
+_now = _dt.datetime.now(_dt.timezone.utc)
+check("Contact: mailto:security@shalotrack.com" in _sec, "security.txt: contact is security@")
+check(_exp - _now > _dt.timedelta(days=30), f"security.txt: Expires {_exp.date()} is more than 30 days away (renew it if this fails)")
+check(_exp - _now < _dt.timedelta(days=366), f"security.txt: Expires {_exp.date()} is within a year, as RFC 9116 asks")
+
+import urllib.request as _ur
+try:
+    _r = _ur.urlopen(BASE + "/.well-known/security.txt", timeout=10)
+    check(_r.status == 200 and "security@shalotrack.com" in _r.read().decode(), "security.txt is served at /.well-known/security.txt")
+except Exception as _e:
+    check(False, f"security.txt is served at /.well-known/security.txt ({_e})")
+
 with sync_playwright() as p:
     browser = p.chromium.launch()
 

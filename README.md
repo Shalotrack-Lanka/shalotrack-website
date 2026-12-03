@@ -59,6 +59,20 @@ with classes in `site.css`.
 - `tests/serve.py` sends the same policy, and `tests/site_test.py` fails on any inline style
   or policy violation, so run the tests before deploying.
 
+## Contact addresses
+
+The site only publishes role addresses (Google Groups in Google Workspace), never a person's inbox:
+
+| Address | Used for | On the site |
+|---|---|---|
+| support@shalotrack.com | Customer help | Footer, Contact, terms, warranty, Google business data |
+| sales@shalotrack.com | Fleet and partner enquiries | Contact, Google business data |
+| security@shalotrack.com | Vulnerability reports | Security page, `/.well-known/security.txt` |
+| privacy@shalotrack.com | Privacy and account-deletion requests | Privacy policy |
+
+`/.well-known/security.txt` (RFC 9116) must be renewed before its `Expires` date, at least once a
+year. The tests start failing 30 days before it expires, as a reminder.
+
 ## Formatting
 
 HTML is formatted with VS Code's built-in HTML formatter using the settings in
