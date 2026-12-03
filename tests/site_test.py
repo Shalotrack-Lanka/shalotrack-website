@@ -14,7 +14,7 @@ from playwright.sync_api import sync_playwright
 
 BASE = (sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:5500").rstrip("/")
 PAGES = ["/", "/features", "/solutions", "/pricing", "/security", "/partners", "/about", "/contact",
-         "/privacy", "/terms", "/warranty-and-support"]
+         "/privacy", "/terms", "/warranty-and-support", "/delete-account"]
 WIDTHS = [320, 390, 768, 1024, 1280, 1440]
 OFFLINE_FONTS = False  # fonts are self-hosted now; kept for compatibility
 
@@ -73,6 +73,31 @@ try:
     check(_r.status == 200 and "security@shalotrack.com" in _r.read().decode(), "security.txt is served at /.well-known/security.txt")
 except Exception as _e:
     check(False, f"security.txt is served at /.well-known/security.txt ({_e})")
+
+# 0c. Legal pages are finished: no draft wording, indexable, in the sitemap, linked from every footer
+_sitemap = open(os.path.join(_ROOT, "sitemap.xml"), encoding="utf-8").read()
+for _name, _path in [("privacy.html", "/privacy"), ("terms.html", "/terms"), ("delete-account.html", "/delete-account")]:
+    _src = _pages[_name]
+    _text = _re.sub(r"<[^>]+>", " ", _src)
+    check(not _re.search(r"\[confirm|\bdraft\b|awaiting approval|TODO|TBD", _text, _re.I), f"{_name}: no draft or placeholder wording")
+    check('name="robots"' not in _src, f"{_name}: indexable (no noindex)")
+    check(f"<loc>https://shalotrack.com{_path}</loc>" in _sitemap, f"{_name}: listed in sitemap.xml")
+for _name, _src in sorted(_pages.items()):
+    check('href="/delete-account"' in _src or 'href="delete-account.html"' in _src, f"{_name}: footer links to Delete account")
+check("5/2 6th Lane Wellahena, Welisara Ragama, Gampaha 11010" in _pages["privacy.html"], "privacy: names the registered address")
+check("within 14 days" in _pages["privacy.html"], "privacy: promises a reply within 14 days")
+check("Personal Data Protection Act, No. 9 of 2022" in _pages["privacy.html"], "privacy: names the PDPA")
+check("not registered for VAT" in _pages["terms.html"] and "cancel before your tracker is installed" in _pages["terms.html"], "terms: VAT and refund rule stated")
+check("competent courts of Sri Lanka" in _pages["terms.html"], "terms: courts of Sri Lanka")
+check("Monday to Saturday, 8:30" in _pages["warranty-and-support.html"] and "Monday to Saturday, 8:30" in _pages["contact.html"], "support hours on warranty and contact pages")
+check("More</strong>, then under Account tap <strong>Delete account" in _pages["delete-account.html"], "delete-account: in-app path matches the app (More > Account > Delete account)")
+for _price in ["LKR 2,999", "LKR 5,499", "LKR 7,999"]:
+    check(_price in _pages["pricing.html"], f"pricing: built-in fallback price {_price} present")
+check(len(_re.findall(r'data-plan="(?:OneYear|TwoYears|ThreeYears)"', _pages["pricing.html"])) == 3, "pricing: three prices tagged for live updates")
+_wr = open(os.path.join(_ROOT, "wrangler.jsonc"), encoding="utf-8").read()
+check('"run_worker_first": ["/api/*"]' in _wr and '"main": "worker/index.js"' in _wr, "wrangler: Worker runs only for /api/*")
+_ai = open(os.path.join(_ROOT, ".assetsignore"), encoding="utf-8").read().split()
+check("worker" in _ai, ".assetsignore: Worker source is not published")
 
 with sync_playwright() as p:
     browser = p.chromium.launch()
@@ -203,7 +228,7 @@ with sync_playwright() as p:
     PINS = {"/": [("n-wrap", "n-pin"), ("m-wrap", "m-pin"), ("i-wrap", "i-pin"), ("t-wrap", "t-pin")],
             "/features": [("f1-wrap", "f1-pin"), ("f2-wrap", "f2-pin")], "/solutions": [("s1-wrap", "s1-pin")],
             "/pricing": [("p1-wrap", "p1-pin")], "/security": [("x1-wrap", "x1-pin"), ("x2-wrap", "x2-pin")],
-            "/partners": [("pa-wrap", "pa-pin")], "/about": [("a3-wrap", "a3-pin")]}
+            "/partners": [("pa-wrap", "pa-pin")], "/about": [("a3-wrap", "a3-pin")], "/contact": [("ct-wrap", "ct-pin")]}
     for (w, h), (path, pins) in [(size, item) for size in [(1440, 900), (1280, 860), (1024, 768), (390, 844), (375, 667), (320, 640)] for item in PINS.items()]:
         ctx = browser.new_context(viewport={"width": w, "height": h})
         route_fonts(ctx)
@@ -233,11 +258,14 @@ with sync_playwright() as p:
     check(not hidden, f"reduced motion: reveal end states visible {hidden}")
     END = {"/features": ['.f1-scr.s0', '.f2-names > div.k4', '.f3-caps > div'], "/solutions": ['.s1-caps > p.c2', '.s1-m.m39'],
            "/pricing": ['.p1-it.i7'], "/security": ['.x1-body', '.x1-shackle', '.x2-sh'], "/partners": ['.pa-card.c2'],
-           "/about": ['.a2-v.v2', '.a1-card.c4', '.a3-m.m4', '.a3-thx', '.a3-p.new']}
+           "/about": ['.a2-v.v2', '.a1-card.c4', '.a3-m.m4', '.a3-thx', '.a3-p.new'],
+           "/contact": ['.ct-s.s1', '.ct-s.s2', '.ct-s.s3', '.ct-sheet', '.ct-marker']}
     for path, sels in END.items():
         page.goto(BASE + path, wait_until="load")
         bad = page.evaluate("(sels) => sels.filter(s => { const e = document.querySelector(s); return !e || parseFloat(getComputedStyle(e).opacity) < 1; })", sels)
         check(not bad, f"reduced motion {path}: end states visible {bad}")
+    page.goto(BASE + "/contact", wait_until="load")
+    check(page.evaluate("getComputedStyle(document.querySelector('.ct-chat')).display") == "none", "reduced motion /contact: chat hidden, installed car shown")
     page.goto(BASE + "/pricing", wait_until="load")
     check(page.evaluate("document.querySelector('.p1-num').textContent.trim()") == "8", "reduced motion: pricing counter shows 8")
     page.goto(BASE + "/about", wait_until="load")
@@ -285,6 +313,49 @@ with sync_playwright() as p:
             const c = document.querySelector('.t-L0 .t-face svg + svg rect').getBoundingClientRect();
             return c.right > f.left && c.left < f.right && c.bottom > f.top && c.top < f.bottom; }""")
         check(joined, f"tracker @{w}: wires plug into the case")
+    ctx.close()
+
+    # 10. Live prices: new prices from /api/prices replace the built-in ones; a failure keeps them
+    ctx = browser.new_context(viewport={"width": 1280, "height": 860})
+    route_fonts(ctx)
+    page = ctx.new_page()
+    live = '{"currency":"LKR","plans":{"OneYear":{"months":12,"priceLkr":3200,"warrantyMonths":12},"TwoYears":{"months":24,"priceLkr":5900,"warrantyMonths":24},"ThreeYears":{"months":36,"priceLkr":8400,"warrantyMonths":36}}}'
+    page.route("**/api/prices", lambda r: r.fulfill(status=200, content_type="application/json", body=live))
+    page.goto(BASE + "/pricing", wait_until="load")
+    page.wait_for_timeout(400)
+    got = page.evaluate("[...document.querySelectorAll('.rows [data-plan]')].map(e => e.textContent.trim())")
+    check(got == ["LKR 3,200", "LKR 5,900", "LKR 8,400"], f"pricing: live prices applied {got}")
+    notes = page.evaluate("[...document.querySelectorAll('[data-plan-note]')].map(e => e.textContent.trim())")
+    check(notes == ["≈ LKR 2,950 a year · save LKR 500", "≈ LKR 2,800 a year · save LKR 1,200"], f"pricing: per-year and savings recalculated {notes}")
+    page.goto(BASE + "/", wait_until="load")
+    page.wait_for_timeout(400)
+    got = page.evaluate("[...document.querySelectorAll('.rows [data-plan]')].map(e => e.textContent.trim())")
+    check(got == ["LKR 3,200", "LKR 5,900", "LKR 8,400"], f"home: live prices applied {got}")
+    page.unroute("**/api/prices")
+    page.route("**/api/prices", lambda r: r.fulfill(status=200, content_type="application/json", body='{"plans":{"OneYear":{"priceLkr":-5},"TwoYears":{"priceLkr":"<b>1</b>"}}}'))
+    page.goto(BASE + "/pricing", wait_until="load")
+    page.wait_for_timeout(400)
+    got = page.evaluate("[...document.querySelectorAll('.rows [data-plan]')].map(e => e.textContent.trim())")
+    check(got == ["LKR 2,999", "LKR 5,499", "LKR 7,999"], f"pricing: bad data ignored, built-in prices kept {got}")
+    page.unroute("**/api/prices")
+    page.route("**/api/prices", lambda r: r.fulfill(status=503, body=""))
+    page.goto(BASE + "/pricing", wait_until="load")
+    page.wait_for_timeout(400)
+    got = page.evaluate("[...document.querySelectorAll('.rows [data-plan]')].map(e => e.textContent.trim())")
+    check(got == ["LKR 2,999", "LKR 5,499", "LKR 7,999"], f"pricing: API down, built-in prices kept {got}")
+
+    # 11. Legal pages: "On this page" follows the section being read
+    page.goto(BASE + "/privacy", wait_until="load")
+    page.evaluate("document.getElementById('keep').scrollIntoView({behavior: 'instant'})")
+    page.wait_for_timeout(400)
+    on = page.evaluate("(document.querySelector('.doc-toc a.on') || {}).getAttribute ? document.querySelector('.doc-toc a.on').getAttribute('href') : null")
+    check(on == "#keep", f"privacy: contents highlights the section in view (got {on})")
+    for path in ["/privacy", "/terms", "/warranty-and-support", "/delete-account"]:
+        page.goto(BASE + path, wait_until="load")
+        ids = page.evaluate("[...document.querySelectorAll('.doc-toc a')].map(a => !!document.getElementById(a.getAttribute('href').slice(1)))")
+        check(ids and all(ids), f"{path}: every contents link has its section")
+    page.goto(BASE + "/no-such-page", wait_until="load")
+    check(page.locator(".nf-links a").count() >= 4, "404: offers links to popular pages")
     ctx.close()
     browser.close()
 

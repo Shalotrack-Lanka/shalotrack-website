@@ -21,8 +21,8 @@
   <link rel="apple-touch-icon" href="/IMG/apple-touch-icon.png">
   <link rel="preload" href="/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/CSS/site.css?v=12">
-  <script src="/JS/site.js?v=12" defer></script>
+  <link rel="stylesheet" href="/CSS/site.css?v=13">
+  <script src="/JS/site.js?v=13" defer></script>
 </head>
 
 <body>
@@ -64,15 +64,53 @@
   </header>
   <main id="main">
 
-    <section class="wrap page-hero">
-      <p class="mono eyebrow">404</p>
-      <h1 class="display d-hero">Off the<br><span class="dim">map.</span></h1>
-      <p class="lede">This page doesn't exist — but your vehicle can always be found.</p>
-      <div class="row-wrap"><a class="btn btn-primary" href="/">Back to home<svg viewBox="0 0 16 16" fill="none"
-            aria-hidden="true">
-            <path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
-              stroke-linejoin="round" />
-          </svg></a><a class="btn btn-outline" href="/contact">Contact us</a></div>
+    <section class="wrap nf">
+      <div class="nf-text">
+        <p class="mono eyebrow">404 · Signal lost</p>
+        <h1 class="display d-hero nf-h1">Off the<br><span class="dim">map.</span></h1>
+        <p class="lede">We can't find this page. Your vehicle, on the other hand, we can always find.</p>
+        <div class="row-wrap"><a class="btn btn-primary" href="/">Back to home<svg viewBox="0 0 16 16" fill="none"
+              aria-hidden="true">
+              <path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg></a><a class="btn btn-outline" href="/contact">Contact us</a></div>
+        <nav class="nf-links" aria-label="Popular pages">
+          <p class="mono">Or try</p><a href="/features">Features</a><a href="/pricing">Pricing</a><a
+            href="/solutions">Solutions</a><a href="/about">About</a><a href="https://fleet.shalotrack.com/login"
+            target="_blank" rel="noopener noreferrer">Fleet sign in</a>
+        </nav>
+      </div>
+      <figure class="nf-map" aria-hidden="true">
+        <svg viewBox="0 0 480 400" fill="none">
+          <rect width="480" height="400" rx="24" fill="#EAECF0" />
+          <g stroke="#FFFFFF" stroke-width="14" stroke-linecap="round">
+            <path d="M-10 92 H490" />
+            <path d="M-10 268 H490" />
+            <path d="M104 -10 V410" />
+            <path d="M316 -10 V410" />
+            <path d="M-10 362 L220 168 L490 150" />
+          </g>
+          <g stroke="#E4E7EC" stroke-width="2">
+            <path d="M-10 92 H490" />
+            <path d="M-10 268 H490" />
+            <path d="M104 -10 V410" />
+            <path d="M316 -10 V410" />
+          </g>
+          <path class="nf-route" d="M40 380 C 90 330 120 300 160 262 S 230 186 262 172" stroke="#021F4A"
+            stroke-width="6" stroke-linecap="round" />
+          <path class="nf-lost" d="M262 172 C 300 156 340 150 380 120 S 440 60 470 30" stroke="#98A2B3" stroke-width="5"
+            stroke-linecap="round" stroke-dasharray="2 14" />
+          <circle class="nf-ring" cx="262" cy="172" r="12" fill="#FA6908" opacity=".35" />
+          <circle cx="262" cy="172" r="12" fill="#FA6908" stroke="#FFFFFF" stroke-width="4" />
+          <g class="nf-tag">
+            <rect x="286" y="190" width="152" height="52" rx="12" fill="#FFFFFF" stroke="#E4E7EC" />
+            <text x="302" y="212" fill="#667085" font-family="JetBrains Mono, monospace" font-size="11"
+              letter-spacing="1.2">LAST FIX</text>
+            <text x="302" y="231" fill="#021F4A" font-family="Archivo, sans-serif" font-weight="800" font-size="15">Page
+              not found</text>
+          </g>
+        </svg>
+      </figure>
     </section>
   </main>
   <footer class="site-footer">
@@ -101,7 +139,7 @@
         </nav>
         <nav class="f-col" aria-label="Legal">
           <h2 class="mono">Legal</h2><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a
-            href="/warranty-and-support">Warranty &amp; support</a>
+            href="/warranty-and-support">Warranty &amp; support</a><a href="/delete-account">Delete account</a>
         </nav>
       </div>
       <div class="f-base"><span>© <span data-year>2026</span> SHALOTRACK LANKA (PVT) LTD. All rights
