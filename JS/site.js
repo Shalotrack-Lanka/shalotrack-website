@@ -167,8 +167,11 @@
      The HTML holds the current price list, so the page is right without this. When the admin
      portal changes a price, /api/prices (this site's own Worker, edge-cached) returns the new one
      and it is written in here. Any failure leaves the built-in prices untouched. */
+  // Switched off until the owner confirms the admin portal's price list (3 Dec 2026). To turn on:
+  // set to true, bump ?v= on every page, and update the built-in prices in the HTML to match.
+  var LIVE_PRICES = false;
   var priceEls = document.querySelectorAll("[data-plan]");
-  if (priceEls.length && window.fetch && location.protocol !== "file:") {
+  if (LIVE_PRICES && priceEls.length && window.fetch && location.protocol !== "file:") {
     var YEARS = { OneYear: 1, TwoYears: 2, ThreeYears: 3 };
     var lkr = function (n) { return "LKR " + Math.round(n).toLocaleString("en-US"); };
     var ok = function (n) { return typeof n === "number" && isFinite(n) && n > 0 && n < 1000000; };

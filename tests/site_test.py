@@ -315,10 +315,26 @@ with sync_playwright() as p:
         check(joined, f"tracker @{w}: wires plug into the case")
     ctx.close()
 
-    # 10. Live prices: new prices from /api/prices replace the built-in ones; a failure keeps them
+    # 10. Live prices: new prices from /api/prices replace the built-in ones; a failure keeps them.
+    #     While LIVE_PRICES is off in site.js, the built-in prices must stay whatever the API says.
     ctx = browser.new_context(viewport={"width": 1280, "height": 860})
     route_fonts(ctx)
     page = ctx.new_page()
+    live_on = "var LIVE_PRICES = true;" in open(os.path.join(_ROOT, "JS", "site.js"), encoding="utf-8").read()
+    if not live_on:
+        page.route("**/JS/site.js*", lambda r: r.fulfill(status=200, content_type="application/javascript",
+            body=open(os.path.join(_ROOT, "JS", "site.js"), encoding="utf-8").read()))
+        page.route("**/api/prices", lambda r: r.fulfill(status=200, content_type="application/json",
+            body='{"plans":{"OneYear":{"months":12,"priceLkr":3200},"TwoYears":{"months":24,"priceLkr":5900},"ThreeYears":{"months":36,"priceLkr":8400}}}'))
+        page.goto(BASE + "/pricing", wait_until="load")
+        page.wait_for_timeout(400)
+        got = page.evaluate("[...document.querySelectorAll('.rows [data-plan]')].map(e => e.textContent.trim())")
+        check(got == ["LKR 2,999", "LKR 5,499", "LKR 7,999"], f"pricing: live prices switched off, built-in prices kept {got}")
+        # exercise the price code itself by switching it on in this browser only
+        page.unroute("**/JS/site.js*")
+        page.route("**/JS/site.js*", lambda r: r.fulfill(status=200, content_type="application/javascript",
+            body=open(os.path.join(_ROOT, "JS", "site.js"), encoding="utf-8").read().replace("var LIVE_PRICES = false;", "var LIVE_PRICES = true;")))
+        page.unroute("**/api/prices")
     live = '{"currency":"LKR","plans":{"OneYear":{"months":12,"priceLkr":3200,"warrantyMonths":12},"TwoYears":{"months":24,"priceLkr":5900,"warrantyMonths":24},"ThreeYears":{"months":36,"priceLkr":8400,"warrantyMonths":36}}}'
     page.route("**/api/prices", lambda r: r.fulfill(status=200, content_type="application/json", body=live))
     page.goto(BASE + "/pricing", wait_until="load")
